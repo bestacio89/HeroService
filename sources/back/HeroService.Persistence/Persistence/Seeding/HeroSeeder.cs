@@ -3,7 +3,6 @@ using Franz.Common.Business.Repositories;
 using Franz.Common.Mediator.Pipelines.Core;
 using HeroService.Contracts.Persistence;
 using HeroService.Contracts.Persistence.Heroes;
-using HeroService.Contracts.Persistence.Skills;
 using HeroService.Domain.Heroes.Affiliations;
 using HeroService.Domain.Heroes.Affiliations.Classifications;
 using HeroService.Domain.Heroes.Core;
@@ -40,7 +39,7 @@ public sealed class HeroSeeder : ISeeder
   private readonly IArchetypeRepository _archetypes;
   private readonly IOriginCultureRepository _cultures;
 
-  private readonly ISkillRepository _skills;
+  private readonly IEntityRepository<Skill, Guid> _skills;
   private readonly IUnitOfWork _uow;
 
   public HeroSeeder(
@@ -53,7 +52,7 @@ public sealed class HeroSeeder : ISeeder
       IMythologyRepository mythologies,
       IArchetypeRepository archetypes,
       IOriginCultureRepository cultures,
-      ISkillRepository skills,
+      IEntityRepository<Skill, Guid> skills,
       IUnitOfWork uow)
   {
     _heroFactory = heroFactory;
@@ -74,11 +73,15 @@ public sealed class HeroSeeder : ISeeder
     if ((await _heroes.GetAllAsync(ct)).Any())
       return;
 
-    const string system = "seed-system";
+    const string System = "seed-system";
+
+    var skills = await _skills.GetAllAsync(ct);
+    var skillsByName = skills.ToDictionary(skill => skill.Name, StringComparer.Ordinal);
 
     Skill GetSkill(string name) =>
-        _skills.GetByNameAsync(name, ct).GetAwaiter().GetResult()
-        ?? throw new InvalidOperationException($"Missing Skill: {name}");
+        skillsByName.TryGetValue(name, out var skill)
+            ? skill
+            : throw new InvalidOperationException($"Missing Skill: {name}");
 
     // HeroClasses
     var classAssassin = await _classes.GetByNameAsync("Assassin", ct)
@@ -153,14 +156,14 @@ public sealed class HeroSeeder : ISeeder
         1.0f,
         3.6f, 1.8f,
         0.0f, 7.0f,
-        system);
+        System);
 
     thor.Define(
         "Thor",
         classWarrior.Id,
         new HeroAffiliation(archDivine.Id, mythNorse.Id, cultureEurope.Id),
         thorStats,
-        system);
+        System);
 
     thor.SetSkillKit(new HeroSkillKit(
         GetSkill("Static Charge").Id,
@@ -173,7 +176,7 @@ public sealed class HeroSeeder : ISeeder
         "Defender of Midgard",
         "God of thunder, son of Odin, defender of Midgard. His hammer Mjolnir commands lightning and always returns to his hand.",
         "Melee initiator: engages from range with his hammer, stuns, then locks down the area. Rewarded for landing Stun into Damage in a short window.",
-        system);
+        System);
 
     await PersistHero(thor, thorLore, ct);
 
@@ -194,14 +197,14 @@ public sealed class HeroSeeder : ISeeder
         1.0f,
         3.6f, 1.8f,
         0.0f, 7.0f,
-        system);
+        System);
 
     ares.Define(
         "Ares",
         classWarrior.Id,
         new HeroAffiliation(archDivine.Id, mythGreek.Id, cultureMediterranean.Id),
         aresStats,
-        system);
+        System);
 
     ares.SetSkillKit(new HeroSkillKit(
         GetSkill("Bloodlust").Id,
@@ -214,7 +217,7 @@ public sealed class HeroSeeder : ISeeder
         "Lord of Carnage",
         "God of war and carnage, father of Terror (Phobos) and Fear. He revels in the din of battle.",
         "Sustain bruiser: heals off his own hits, terrifies groups, and enters a rage. Rewarded for three consecutive damage hits.",
-        system);
+        System);
 
     await PersistHero(ares, aresLore, ct);
 
@@ -235,14 +238,14 @@ public sealed class HeroSeeder : ISeeder
         1.05f,
         3.55f, 1.8f,
         0.0f, 7.5f,
-        system);
+        System);
 
     guanYu.Define(
         "Guan Yu",
         classWarrior.Id,
         new HeroAffiliation(archDivine.Id, mythChinese.Id, cultureAsia.Id),
         guanYuStats,
-        system);
+        System);
 
     guanYu.SetSkillKit(new HeroSkillKit(
         GetSkill("Unshakeable Loyalty").Id,
@@ -255,7 +258,7 @@ public sealed class HeroSeeder : ISeeder
         "The Loyal General",
         "Legendary deified general, symbol of loyalty and righteousness, wielding the Green Dragon halberd and riding Red Hare.",
         "Tenacious frontline fighter: the lower his health, the more he resists; charges on horseback. Rewarded for landing Stun into Damage in a short window.",
-        system);
+        System);
 
     await PersistHero(guanYu, guanYuLore, ct);
 
@@ -276,14 +279,14 @@ public sealed class HeroSeeder : ISeeder
         1.0f,
         3.58f, 1.8f,
         0.0f, 7.2f,
-        system);
+        System);
 
     ogun.Define(
         "Ogun",
         classWarrior.Id,
         new HeroAffiliation(archDivine.Id, mythYoruba.Id, cultureAfrica.Id),
         ogunStats,
-        system);
+        System);
 
     ogun.SetSkillKit(new HeroSkillKit(
         GetSkill("Living Metal").Id,
@@ -296,7 +299,7 @@ public sealed class HeroSeeder : ISeeder
         "The Iron Orisha",
         "Orisha of iron, war, and the forge. He opens paths and arms heroes; his metal never dulls.",
         "Attrition fighter: every hit wears down armor, then breaks it in an area. Rewarded for landing Debuff into Damage in a short window.",
-        system);
+        System);
 
     await PersistHero(ogun, ogunLore, ct);
 
@@ -317,14 +320,14 @@ public sealed class HeroSeeder : ISeeder
         1.0f,
         3.68f, 1.9f,
         0.05f, 7.4f,
-        system);
+        System);
 
     susanoo.Define(
         "Susanoo",
         classWarrior.Id,
         new HeroAffiliation(archDivine.Id, mythJapanese.Id, cultureAsia.Id),
         susanooStats,
-        system);
+        System);
 
     susanoo.SetSkillKit(new HeroSkillKit(
         GetSkill("Breath of Battle").Id,
@@ -337,7 +340,7 @@ public sealed class HeroSeeder : ISeeder
         "Storm-Slayer of Orochi",
         "God of storms and the sea, brother of Amaterasu. He slew the eight-headed serpent Yamata-no-Orochi and drew the sword Kusanagi from it.",
         "Mobile duelist: chains wind strikes and summons the great serpent. Rewarded for three consecutive damage hits.",
-        system);
+        System);
 
     await PersistHero(susanoo, susanooLore, ct);
 
@@ -358,14 +361,14 @@ public sealed class HeroSeeder : ISeeder
         1.0f,
         3.78f, 1.8f,
         0.05f, 6.4f,
-        system);
+        System);
 
     loki.Define(
         "Loki",
         classAssassin.Id,
         new HeroAffiliation(archHybrid.Id, mythNorse.Id, cultureEurope.Id),
         lokiStats,
-        system);
+        System);
 
     loki.SetSkillKit(new HeroSkillKit(
         GetSkill("Deceit").Id,
@@ -378,7 +381,7 @@ public sealed class HeroSeeder : ISeeder
         "The Trickster God",
         "God of mischief and shapeshifting, father of Fenrir, Hel, and Jormungandr. No one ever truly knows where he stands.",
         "Stealth assassin: vanishes, poisons, then teleports onto his prey to finish them. Rewarded for landing Debuff into Damage in a short window.",
-        system);
+        System);
 
     await PersistHero(loki, lokiLore, ct);
 
@@ -399,14 +402,14 @@ public sealed class HeroSeeder : ISeeder
         1.0f,
         3.72f, 1.9f,
         0.05f, 6.6f,
-        system);
+        System);
 
     set.Define(
         "Set",
         classAssassin.Id,
         new HeroAffiliation(archDivine.Id, mythEgyptian.Id, cultureAfrica.Id),
         setStats,
-        system);
+        System);
 
     set.SetSkillKit(new HeroSkillKit(
         GetSkill("Desert's Blood").Id,
@@ -419,7 +422,7 @@ public sealed class HeroSeeder : ISeeder
         "Lord of the Storm",
         "God of chaos, storms, and the desert, killer of Osiris. The sand obeys his fury.",
         "Poison assassin: marks a target, weakens it, then executes it in the storm. Rewarded for landing Debuff into Damage in a short window.",
-        system);
+        System);
 
     await PersistHero(set, setLore, ct);
 
@@ -440,14 +443,14 @@ public sealed class HeroSeeder : ISeeder
         1.0f,
         3.75f, 1.8f,
         0.05f, 6.5f,
-        system);
+        System);
 
     kali.Define(
         "Kali",
         classAssassin.Id,
         new HeroAffiliation(archDivine.Id, mythHindu.Id, cultureAsia.Id),
         kaliStats,
-        system);
+        System);
 
     kali.SetSkillKit(new HeroSkillKit(
         GetSkill("Blood Rapture").Id,
@@ -460,7 +463,7 @@ public sealed class HeroSeeder : ISeeder
         "Destroyer of Illusion",
         "Goddess of destruction and time, terrible dancer who tramples illusion. Her fury purifies as much as it destroys.",
         "Melee assassin: whirls through the fragile and hounds a single target. Rewarded for four consecutive damage hits.",
-        system);
+        System);
 
     await PersistHero(kali, kaliLore, ct);
 
@@ -481,14 +484,14 @@ public sealed class HeroSeeder : ISeeder
         1.0f,
         3.76f, 1.8f,
         0.05f, 6.5f,
-        system);
+        System);
 
     camazotz.Define(
         "Camazotz",
         classAssassin.Id,
         new HeroAffiliation(archDivine.Id, mythMaya.Id, cultureAmericas.Id),
         camazotzStats,
-        system);
+        System);
 
     camazotz.SetSkillKit(new HeroSkillKit(
         GetSkill("Nocturnal Flight").Id,
@@ -501,7 +504,7 @@ public sealed class HeroSeeder : ISeeder
         "Bat Lord of Xibalba",
         "Bat god of the night and death, guardian of the caves of Xibalba. He descends on his prey in the dark.",
         "Night assassin: dives on an isolated target, drains it, and heals off it. Rewarded for four consecutive damage hits.",
-        system);
+        System);
 
     await PersistHero(camazotz, camazotzLore, ct);
 
@@ -522,14 +525,14 @@ public sealed class HeroSeeder : ISeeder
         1.0f,
         3.8f, 1.8f,
         0.08f, 6.4f,
-        system);
+        System);
 
     nyx.Define(
         "Nyx",
         classAssassin.Id,
         new HeroAffiliation(archDivine.Id, mythGreek.Id, cultureMediterranean.Id),
         nyxStats,
-        system);
+        System);
 
     nyx.SetSkillKit(new HeroSkillKit(
         GetSkill("Nightfall Veil").Id,
@@ -542,7 +545,7 @@ public sealed class HeroSeeder : ISeeder
         "Primordial Goddess of Night",
         "Primordial goddess of Night, so ancient even Zeus fears her. Darkness is her domain.",
         "Control assassin: roots a target in shadow then strikes, and blinds whole areas. Rewarded for landing Root into Damage in a short window.",
-        system);
+        System);
 
     await PersistHero(nyx, nyxLore, ct);
 
@@ -563,14 +566,14 @@ public sealed class HeroSeeder : ISeeder
         1.0f,
         3.5f, 5.5f,
         0.05f, 8.0f,
-        system);
+        System);
 
     zeus.Define(
         "Zeus",
         classMage.Id,
         new HeroAffiliation(archDivine.Id, mythGreek.Id, cultureMediterranean.Id),
         zeusStats,
-        system);
+        System);
 
     zeus.SetSkillKit(new HeroSkillKit(
         GetSkill("Celestial Charge").Id,
@@ -583,7 +586,7 @@ public sealed class HeroSeeder : ISeeder
         "King of Olympus",
         "King of Olympus, god of the sky and lightning. His wrath splits the heavens, and no mortal survives it.",
         "Zone mage: strikes from range, chains lightning, and pins down groups. Rewarded for hitting 3 different effect types within 8 seconds.",
-        system);
+        System);
 
     await PersistHero(zeus, zeusLore, ct);
 
@@ -604,14 +607,14 @@ public sealed class HeroSeeder : ISeeder
         1.0f,
         3.5f, 5.5f,
         0.05f, 8.0f,
-        system);
+        System);
 
     ra.Define(
         "Ra",
         classMage.Id,
         new HeroAffiliation(archDivine.Id, mythEgyptian.Id, cultureAfrica.Id),
         raStats,
-        system);
+        System);
 
     ra.SetSkillKit(new HeroSkillKit(
         GetSkill("Solar Fire").Id,
@@ -624,7 +627,7 @@ public sealed class HeroSeeder : ISeeder
         "The Sun King",
         "God of the sun, creator and king of the gods, who crosses the sky by day and the underworld by night.",
         "Burn mage: sets lines of solar fire and briefly heals his allies. Rewarded for hitting 3 different effect types within 8 seconds.",
-        system);
+        System);
 
     await PersistHero(ra, raLore, ct);
 
@@ -645,14 +648,14 @@ public sealed class HeroSeeder : ISeeder
         1.0f,
         3.5f, 5.5f,
         0.05f, 8.0f,
-        system);
+        System);
 
     agni.Define(
         "Agni",
         classMage.Id,
         new HeroAffiliation(archDivine.Id, mythHindu.Id, cultureAsia.Id),
         agniStats,
-        system);
+        System);
 
     agni.SetSkillKit(new HeroSkillKit(
         GetSkill("Combustion").Id,
@@ -665,7 +668,7 @@ public sealed class HeroSeeder : ISeeder
         "The Fire Messenger",
         "God of fire, messenger between men and gods, present in every flame and every sacrifice.",
         "Combustion mage: builds up embers and triggers delayed explosions. Rewarded for four consecutive damage hits.",
-        system);
+        System);
 
     await PersistHero(agni, agniLore, ct);
 
@@ -686,14 +689,14 @@ public sealed class HeroSeeder : ISeeder
         1.0f,
         3.5f, 5.5f,
         0.05f, 8.0f,
-        system);
+        System);
 
     raijin.Define(
         "Raijin",
         classMage.Id,
         new HeroAffiliation(archDivine.Id, mythJapanese.Id, cultureAsia.Id),
         raijinStats,
-        system);
+        System);
 
     raijin.SetSkillKit(new HeroSkillKit(
         GetSkill("Storm's Rhythm").Id,
@@ -706,7 +709,7 @@ public sealed class HeroSeeder : ISeeder
         "Drummer of the Storm",
         "God of thunder and lightning, who beats his drums to make the storm roll across the sky.",
         "Tempo mage: strikes to the drum, stuns, and accelerates his own spells. Rewarded for landing Stun into Damage in a short window.",
-        system);
+        System);
 
     await PersistHero(raijin, raijinLore, ct);
 
@@ -727,14 +730,14 @@ public sealed class HeroSeeder : ISeeder
         1.0f,
         3.5f, 5.5f,
         0.06f, 8.0f,
-        system);
+        System);
 
     marduk.Define(
         "Marduk",
         classMage.Id,
         new HeroAffiliation(archDivine.Id, mythMesopotamian.Id, cultureAsia.Id),
         mardukStats,
-        system);
+        System);
 
     marduk.SetSkillKit(new HeroSkillKit(
         GetSkill("Tablets of Destiny").Id,
@@ -747,7 +750,7 @@ public sealed class HeroSeeder : ISeeder
         "King of Babylon",
         "God-king of Babylon, slayer of the primordial dragon Tiamat, from whom he shaped the world. He bears the net of the winds and the tablets of destiny.",
         "Control mage: chains restraints and strikes immobilized targets. Rewarded for landing Root into Damage in a short window.",
-        system);
+        System);
 
     await PersistHero(marduk, mardukLore, ct);
 
@@ -768,14 +771,14 @@ public sealed class HeroSeeder : ISeeder
         1.35f,
         3.5f, 1.8f,
         0.0f, 7.5f,
-        system);
+        System);
 
     herakles.Define(
         "Herakles",
         classTank.Id,
         new HeroAffiliation(archDemigod.Id, mythGreek.Id, cultureMediterranean.Id),
         heraklesStats,
-        system);
+        System);
 
     herakles.SetSkillKit(new HeroSkillKit(
         GetSkill("Hero's Endurance").Id,
@@ -788,7 +791,7 @@ public sealed class HeroSeeder : ISeeder
         "The Twelve Labors",
         "Deified hero of the twelve labors, gifted with superhuman strength. He wears the hide of the Nemean Lion, which no weapon can pierce.",
         "Initiator: grabs a target from range, pulls it in, then hardens in melee. Rewarded for landing Pull into Damage in a short window.",
-        system);
+        System);
 
     await PersistHero(herakles, heraklesLore, ct);
 
@@ -809,14 +812,14 @@ public sealed class HeroSeeder : ISeeder
         1.35f,
         3.2f, 1.8f,
         0.0f, 7.5f,
-        system);
+        System);
 
     ymir.Define(
         "Ymir",
         classTank.Id,
         new HeroAffiliation(archDivine.Id, mythNorse.Id, cultureEurope.Id),
         ymirStats,
-        system);
+        System);
 
     ymir.SetSkillKit(new HeroSkillKit(
         GetSkill("Flesh of Ice").Id,
@@ -829,7 +832,7 @@ public sealed class HeroSeeder : ISeeder
         "The Primordial Frost Giant",
         "Primordial frost giant, born from the melting of Ginnungagap, whose body shaped the world. Absolute cold is his flesh.",
         "Ice wall: raises walls, freezes enemies, and protects the backline. Rewarded for landing Slow into Damage in a short window.",
-        system);
+        System);
 
     await PersistHero(ymir, ymirLore, ct);
 
@@ -850,14 +853,14 @@ public sealed class HeroSeeder : ISeeder
         1.35f,
         3.3f, 1.8f,
         0.0f, 7.5f,
-        system);
+        System);
 
     geb.Define(
         "Geb",
         classTank.Id,
         new HeroAffiliation(archDivine.Id, mythEgyptian.Id, cultureAfrica.Id),
         gebStats,
-        system);
+        System);
 
     geb.SetSkillKit(new HeroSkillKit(
         GetSkill("Stone Skin").Id,
@@ -870,7 +873,7 @@ public sealed class HeroSeeder : ISeeder
         "Lord of the Earth",
         "God of the Earth, whose laughter causes earthquakes. He holds up the sky and shelters the living.",
         "Earthen protector: hurls stone, shakes the ground, and shields an ally. Rewarded for landing Stun into Damage in a short window.",
-        system);
+        System);
 
     await PersistHero(geb, gebLore, ct);
 
@@ -891,14 +894,14 @@ public sealed class HeroSeeder : ISeeder
         1.35f,
         3.5f, 1.8f,
         0.0f, 7.5f,
-        system);
+        System);
 
     kumbhakarna.Define(
         "Kumbhakarna",
         classTank.Id,
         new HeroAffiliation(archDivine.Id, mythHindu.Id, cultureAsia.Id),
         kumbhakarnaStats,
-        system);
+        System);
 
     kumbhakarna.SetSkillKit(new HeroSkillKit(
         GetSkill("Giant's Slumber").Id,
@@ -911,7 +914,7 @@ public sealed class HeroSeeder : ISeeder
         "The Sleeping Giant",
         "Giant of the Ramayana, brother of Ravana, cursed to sleep for six months at a time. Once woken, his strength is irresistible.",
         "Sleeping colossus: the longer he stands still, the harder he hits on waking; sweeps in an area. Rewarded for landing Stun into Damage in a short window.",
-        system);
+        System);
 
     await PersistHero(kumbhakarna, kumbhakarnaLore, ct);
 
@@ -932,14 +935,14 @@ public sealed class HeroSeeder : ISeeder
         1.35f,
         3.5f, 1.8f,
         0.0f, 7.5f,
-        system);
+        System);
 
     gilgamesh.Define(
         "Gilgamesh",
         classTank.Id,
         new HeroAffiliation(archDemigod.Id, mythMesopotamian.Id, cultureAsia.Id),
         gilgameshStats,
-        system);
+        System);
 
     gilgamesh.SetSkillKit(new HeroSkillKit(
         GetSkill("Two-Thirds Divine").Id,
@@ -952,7 +955,7 @@ public sealed class HeroSeeder : ISeeder
         "King of Uruk",
         "Two-thirds-divine king of Uruk, hero of the oldest epic. In his quest for immortality, he slew the Bull of Heaven.",
         "Warrior-king: engages, taunts enemies onto himself, and protects his line. Rewarded for landing Taunt into Damage in a short window.",
-        system);
+        System);
 
     await PersistHero(gilgamesh, gilgameshLore, ct);
 
@@ -973,14 +976,14 @@ public sealed class HeroSeeder : ISeeder
         1.5f,
         3.6f, 5.0f,
         0.05f, 9.0f,
-        system);
+        System);
 
     freyja.Define(
         "Freyja",
         classSupport.Id,
         new HeroAffiliation(archDivine.Id, mythNorse.Id, cultureEurope.Id),
         freyjaStats,
-        system);
+        System);
 
     freyja.SetSkillKit(new HeroSkillKit(
         GetSkill("Vanir's Favor").Id,
@@ -993,7 +996,7 @@ public sealed class HeroSeeder : ISeeder
         "Chooser of the Slain",
         "Goddess of love, fertility, and seidr magic, riding a chariot pulled by cats. She wears the necklace Brisingamen and a cloak of hawk feathers.",
         "Enchantress: strengthens and heals allies, slows enemies with a breath. Rewarded for landing Heal into Buff in a short window.",
-        system);
+        System);
 
     await PersistHero(freyja, freyjaLore, ct);
 
@@ -1014,14 +1017,14 @@ public sealed class HeroSeeder : ISeeder
         1.5f,
         3.6f, 5.0f,
         0.05f, 9.9f,
-        system);
+        System);
 
     isis.Define(
         "Isis",
         classSupport.Id,
         new HeroAffiliation(archDivine.Id, mythEgyptian.Id, cultureAfrica.Id),
         isisStats,
-        system);
+        System);
 
     isis.SetSkillKit(new HeroSkillKit(
         GetSkill("Ancestral Magic").Id,
@@ -1034,7 +1037,7 @@ public sealed class HeroSeeder : ISeeder
         "Goddess of Magic and Healing",
         "Goddess of magic, motherhood, and healing, who restored Osiris to life. The greatest sorceress of the pantheon.",
         "Ultimate healer: powerful heals, shields, and a decisive resurrection. Rewarded for three consecutive heals.",
-        system);
+        System);
 
     await PersistHero(isis, isisLore, ct);
 
@@ -1055,14 +1058,14 @@ public sealed class HeroSeeder : ISeeder
         1.5f,
         3.6f, 5.0f,
         0.05f, 9.0f,
-        system);
+        System);
 
     aphrodite.Define(
         "Aphrodite",
         classSupport.Id,
         new HeroAffiliation(archDivine.Id, mythGreek.Id, cultureMediterranean.Id),
         aphroditeStats,
-        system);
+        System);
 
     aphrodite.SetSkillKit(new HeroSkillKit(
         GetSkill("Grace").Id,
@@ -1075,7 +1078,7 @@ public sealed class HeroSeeder : ISeeder
         "Goddess of Desire",
         "Goddess of love and beauty, born of the sea foam. Her girdle inspires an irresistible desire.",
         "Bond support: links to an ally to heal and strengthen them, charms enemies. Rewarded for hitting Heal into Buff within a short window.",
-        system);
+        System);
 
     await PersistHero(aphrodite, aphroditeLore, ct);
 
@@ -1096,14 +1099,14 @@ public sealed class HeroSeeder : ISeeder
         1.6f,
         3.6f, 5.0f,
         0.05f, 9.0f,
-        system);
+        System);
 
     guanyin.Define(
         "Guanyin",
         classSupport.Id,
         new HeroAffiliation(archDivine.Id, mythChinese.Id, cultureAsia.Id),
         guanyinStats,
-        system);
+        System);
 
     guanyin.SetSkillKit(new HeroSkillKit(
         GetSkill("Compassion").Id,
@@ -1116,7 +1119,7 @@ public sealed class HeroSeeder : ISeeder
         "Bodhisattva of Compassion",
         "Bodhisattva of compassion, who hears the cries of the world. She pours water from her jade vial that washes away all suffering.",
         "Compassionate protector: purifies, heals from range, and pacifies fights. Rewarded for three consecutive heals.",
-        system);
+        System);
 
     await PersistHero(guanyin, guanyinLore, ct);
 
@@ -1137,14 +1140,14 @@ public sealed class HeroSeeder : ISeeder
         1.5f,
         3.6f, 5.0f,
         0.05f, 9.0f,
-        system);
+        System);
 
     brigid.Define(
         "Brigid",
         classSupport.Id,
         new HeroAffiliation(archDivine.Id, mythCeltic.Id, cultureEurope.Id),
         brigidStats,
-        system);
+        System);
 
     brigid.SetSkillKit(new HeroSkillKit(
         GetSkill("Eternal Flame").Id,
@@ -1157,7 +1160,7 @@ public sealed class HeroSeeder : ISeeder
         "Flame of the Forge",
         "Celtic goddess of fire, healing, and poetry, patron of blacksmiths. Her flame inspires as much as it protects.",
         "Forge support: flame shields, combat buffs, and area burn. Rewarded for hitting Shield into Buff within a short window.",
-        system);
+        System);
 
     await PersistHero(brigid, brigidLore, ct);
 
@@ -1178,14 +1181,14 @@ public sealed class HeroSeeder : ISeeder
         1.0f,
         3.6f, 6.0f,
         0.0f, 6.5f,
-        system);
+        System);
 
     artemis.Define(
         "Artemis",
         classRanger.Id,
         new HeroAffiliation(archDivine.Id, mythGreek.Id, cultureMediterranean.Id),
         artemisStats,
-        system);
+        System);
 
     artemis.SetSkillKit(new HeroSkillKit(
         GetSkill("Huntress's Eye").Id,
@@ -1198,7 +1201,7 @@ public sealed class HeroSeeder : ISeeder
         "Goddess of the Hunt",
         "Goddess of the hunt and the moon, sister of Apollo. Her arrows never miss their marked target.",
         "Huntress: marks her prey, tracks it from range, and fells it with a deadly shot. Rewarded for four consecutive damage hits.",
-        system);
+        System);
 
     await PersistHero(artemis, artemisLore, ct);
 
@@ -1219,14 +1222,14 @@ public sealed class HeroSeeder : ISeeder
         1.0f,
         3.6f, 6.0f,
         0.0f, 6.5f,
-        system);
+        System);
 
     rama.Define(
         "Rama",
         classRanger.Id,
         new HeroAffiliation(archDemigod.Id, mythHindu.Id, cultureAsia.Id),
         ramaStats,
-        system);
+        System);
 
     rama.SetSkillKit(new HeroSkillKit(
         GetSkill("Prince's Precision").Id,
@@ -1239,7 +1242,7 @@ public sealed class HeroSeeder : ISeeder
         "The Perfect Archer",
         "Seventh avatar of Vishnu, exiled prince of the Ramayana, archer without equal. His bow Kodanda and Brahma's weapon overthrow demons.",
         "Heroic archer: piercing shots at very long range and a final divine arrow. Rewarded for four consecutive damage hits.",
-        system);
+        System);
 
     await PersistHero(rama, ramaLore, ct);
 
@@ -1260,14 +1263,14 @@ public sealed class HeroSeeder : ISeeder
         1.0f,
         3.6f, 6.5f,
         0.0f, 6.5f,
-        system);
+        System);
 
     houyi.Define(
         "Houyi",
         classRanger.Id,
         new HeroAffiliation(archDivine.Id, mythChinese.Id, cultureAsia.Id),
         houyiStats,
-        system);
+        System);
 
     houyi.SetSkillKit(new HeroSkillKit(
         GetSkill("Nine Suns").Id,
@@ -1280,7 +1283,7 @@ public sealed class HeroSeeder : ISeeder
         "Slayer of Nine Suns",
         "The divine archer who shot down nine of the ten suns to save the Earth from drought. His red bow never misses.",
         "Solar archer: burning shots, fearsome range, and a decisive volley. Rewarded for four consecutive damage hits.",
-        system);
+        System);
 
     await PersistHero(houyi, houyiLore, ct);
 
@@ -1301,14 +1304,14 @@ public sealed class HeroSeeder : ISeeder
         1.0f,
         3.9f, 6.0f,
         0.0f, 6.5f,
-        system);
+        System);
 
     ullr.Define(
         "Ullr",
         classRanger.Id,
         new HeroAffiliation(archDivine.Id, mythNorse.Id, cultureEurope.Id),
         ullrStats,
-        system);
+        System);
 
     ullr.SetSkillKit(new HeroSkillKit(
         GetSkill("Winter's Favor").Id,
@@ -1321,7 +1324,7 @@ public sealed class HeroSeeder : ISeeder
         "God of the Bow and Ski",
         "God of the bow, skiing, and the hunt, invoked in duels. He glides over the snow and never misses his shot.",
         "Snow hunter: alternates ranged bow and melee blades. Rewarded for four consecutive damage hits.",
-        system);
+        System);
 
     await PersistHero(ullr, ullrLore, ct);
 
@@ -1342,14 +1345,14 @@ public sealed class HeroSeeder : ISeeder
         1.0f,
         3.6f, 6.0f,
         0.08f, 6.5f,
-        system);
+        System);
 
     neith.Define(
         "Neith",
         classRanger.Id,
         new HeroAffiliation(archDivine.Id, mythEgyptian.Id, cultureAfrica.Id),
         neithStats,
-        system);
+        System);
 
     neith.SetSkillKit(new HeroSkillKit(
         GetSkill("Thread of Fate").Id,
@@ -1362,7 +1365,7 @@ public sealed class HeroSeeder : ISeeder
         "The Weaver-Huntress",
         "Goddess of the hunt, war, and weaving, creator who wove the world. Her bow and arrows open the way.",
         "Weaver-huntress: entangles from range with her threads and strikes trapped targets. Rewarded for landing Root into Damage in a short window.",
-        system);
+        System);
 
     await PersistHero(neith, neithLore, ct);
 
@@ -1375,10 +1378,10 @@ public sealed class HeroSeeder : ISeeder
     await _loreRepo.AddAsync(lore, ct);
   }
 
-  private HeroLore CreateLore(Guid heroId, string title, string description, string background, string system)
+  private HeroLore CreateLore(Guid heroId, string title, string description, string background, string System)
   {
     var lore = _loreFactory.Create();
-    lore.Define(heroId, title, description, background, system);
+    lore.Define(heroId, title, description, background, System);
     return lore;
   }
 }

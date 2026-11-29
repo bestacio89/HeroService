@@ -87,6 +87,78 @@ public sealed class KafkaDeploymentConfigurationTests
         BuildConfiguration(BuildProductionConfiguration()), "Production");
   }
 
+  [Fact]
+  public void Production_RejectsMissingRequiredKafkaConfiguration()
+  {
+    var values = BuildProductionConfiguration();
+    values.Remove("Messaging:Kafka:GroupId");
+    Assert.Throws<InvalidOperationException>(
+        () => KafkaDeploymentConfigurationValidator.Validate(BuildConfiguration(values), "Production"));
+  }
+
+  [Fact]
+  public void Production_RejectsDuplicateInputTopics()
+  {
+    var values = BuildProductionConfiguration();
+    values["Messaging:Kafka:Consumer:Topics:1"] = values["Messaging:Kafka:Consumer:Topics:0"];
+    Assert.Throws<InvalidOperationException>(
+        () => KafkaDeploymentConfigurationValidator.Validate(BuildConfiguration(values), "Production"));
+  }
+
+  [Fact]
+  public void Production_RejectsAutomaticOffsetStorage()
+  {
+    var values = BuildProductionConfiguration();
+    values["Messaging:Kafka:Consumer:EnableAutoOffsetStore"] = "true";
+    Assert.Throws<InvalidOperationException>(
+        () => KafkaDeploymentConfigurationValidator.Validate(BuildConfiguration(values), "Production"));
+  }
+
+  [Fact]
+  public void Production_RejectsDisabledDeadLetterPublishing()
+  {
+    var values = BuildProductionConfiguration();
+    values["Messaging:Kafka:Failure:EnableDeadLetter"] = "false";
+    Assert.Throws<InvalidOperationException>(
+        () => KafkaDeploymentConfigurationValidator.Validate(BuildConfiguration(values), "Production"));
+  }
+
+  [Fact]
+  public void Production_RejectsDisabledProducerIdempotence()
+  {
+    var values = BuildProductionConfiguration();
+    values["Messaging:Kafka:Producer:EnableIdempotence"] = "false";
+    Assert.Throws<InvalidOperationException>(
+        () => KafkaDeploymentConfigurationValidator.Validate(BuildConfiguration(values), "Production"));
+  }
+
+  [Fact]
+  public void Production_RejectsNonAllProducerAcknowledgements()
+  {
+    var values = BuildProductionConfiguration();
+    values["Messaging:Kafka:Producer:Acks"] = "Leader";
+    Assert.Throws<InvalidOperationException>(
+        () => KafkaDeploymentConfigurationValidator.Validate(BuildConfiguration(values), "Production"));
+  }
+
+  [Fact]
+  public void Production_RejectsWildcardBootstrapAddress()
+  {
+    var values = BuildProductionConfiguration();
+    values["Messaging:Kafka:BootstrapServers"] = "0.0.0.0:9093";
+    Assert.Throws<InvalidOperationException>(
+        () => KafkaDeploymentConfigurationValidator.Validate(BuildConfiguration(values), "Production"));
+  }
+
+  [Fact]
+  public void Production_RejectsSaslTlsWithoutCredentials()
+  {
+    var values = BuildProductionConfiguration();
+    values.Remove("Messaging:Kafka:Security:SaslPassword");
+    Assert.Throws<InvalidOperationException>(
+        () => KafkaDeploymentConfigurationValidator.Validate(BuildConfiguration(values), "Production"));
+  }
+
   private static Dictionary<string, string?> BuildProductionConfiguration() => new()
   {
     ["Database:ServerName"] = "postgres.example.net",
