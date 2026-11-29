@@ -33,10 +33,10 @@ namespace HeroService.Testing
       Console.WriteLine("?? Preloading solution assemblies...");
 
       // Include Franz.Common and Franz.Common.Mediator
-      const string allowedPattern =
+      const string AllowedPattern =
         @".*\.(Common(\.Mediator)?|Mediator|Domain|Application|API|Persistence|Contracts)(\.dll)?$";
 
-      EnsureAssembliesLoaded(allowedPattern);
+      EnsureAssembliesLoaded(AllowedPattern);
 
       // Gather assemblies already loaded into the AppDomain that match our suffixes
       var assembliesToLoad = AppDomain.CurrentDomain

@@ -67,13 +67,13 @@ public sealed class SkillSeeder : ISeeder
     if ((await _skills.GetAllAsync(ct)).Any())
       return;
 
-    const string system = "seed-system";
+    const string System = "seed-system";
 
     // =====================================================
     // THOR (WARRIOR)
     // =====================================================
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Static Charge",
         type: SkillType.Buff,
         description: "After casting a spell, his next basic attack electrifies the target and nearby enemies.",
@@ -94,7 +94,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 50f, 0f, 3.5f, TargetType.AreaEnemies, StackType.None, 1, adRatio: 0.4f, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Thunder Strike",
         type: SkillType.Damage,
         description: "Hurls a bolt of lightning in a straight line; the first enemy struck is stunned.",
@@ -115,7 +115,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Stun, 0f, 1f, 0f, TargetType.Enemy, StackType.None, 1, adRatio: null, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: false, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Hammer's Call",
         type: SkillType.Mobility,
         description: "Throws Mjolnir at a point; reactivating teleports Thor to the hammer.",
@@ -136,7 +136,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 130f, 0f, 0f, TargetType.Enemy, StackType.None, 1, adRatio: 0.8f, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Mjolnir Blows",
         type: SkillType.Damage,
         description: "Heavy, slow strikes; each hit crackles a spark onto the target.",
@@ -156,7 +156,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 60f, 0f, 0f, TargetType.Enemy, StackType.None, 1, adRatio: 0.6f, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Asgard's Wrath",
         type: SkillType.Ultimate,
         description: "Calls lightning down on a wide area, launching enemies into the air.",
@@ -181,7 +181,7 @@ public sealed class SkillSeeder : ISeeder
     // ARES (WARRIOR)
     // =====================================================
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Bloodlust",
         type: SkillType.Buff,
         description: "Ares recovers part of the damage he deals as life.",
@@ -201,7 +201,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Buff, 0f, 0f, 0f, TargetType.Self, StackType.Additive, 1, adRatio: null, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: BuffType.Lifesteal, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Blood Harvest",
         type: SkillType.Damage,
         description: "Sweeps his spear in a cone, opening wounds that bleed over time.",
@@ -222,7 +222,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.DamageOverTime, 90f, 3f, 3.5f, TargetType.AreaEnemies, StackType.RefreshDuration, 1, adRatio: 0.4f, mdRatio: null, hpRatio: null, isPeriodic: true, isInstant: false, isChannelled: true, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Butcher's Charge",
         type: SkillType.Mobility,
         description: "Rushes forward and knocks back the first enemy struck.",
@@ -244,7 +244,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Knockback, 0f, 0.5f, 0f, TargetType.Enemy, StackType.None, 1, adRatio: null, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: false, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Spear Blows",
         type: SkillType.Damage,
         description: "Fast, furious strikes; a struck enemy bleeds briefly.",
@@ -264,7 +264,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 62f, 0f, 0f, TargetType.Enemy, StackType.None, 1, adRatio: 0.6f, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "War's Fury",
         type: SkillType.Ultimate,
         description: "Enters a rage: increased damage and speed, briefly terrifying nearby enemies on activation.",
@@ -289,7 +289,7 @@ public sealed class SkillSeeder : ISeeder
     // GUAN YU (WARRIOR)
     // =====================================================
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Unshakeable Loyalty",
         type: SkillType.Buff,
         description: "Below a health threshold, Guan Yu gains damage reduction that grows as he weakens.",
@@ -309,7 +309,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Buff, 0f, 0f, 0f, TargetType.Self, StackType.Additive, 1, adRatio: null, mdRatio: null, hpRatio: 0.15f, isPeriodic: false, isInstant: true, isChannelled: false, buffType: BuffType.DamageReduction, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Green Dragon Blade",
         type: SkillType.Damage,
         description: "Cleaves the air in a line, slicing every enemy aligned.",
@@ -329,7 +329,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 210f, 0f, 0f, TargetType.AreaEnemies, StackType.None, 1, adRatio: 1.0f, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Red Hare Charge",
         type: SkillType.Mobility,
         description: "Rides forward and topples enemies struck.",
@@ -351,7 +351,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Knockback, 0f, 0.6f, 0f, TargetType.Enemy, StackType.None, 1, adRatio: null, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: false, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Halberd Sweep",
         type: SkillType.Damage,
         description: "Wide, sweeping strikes hitting a short line in front of him.",
@@ -371,7 +371,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 58f, 0f, 1.5f, TargetType.AreaEnemies, StackType.None, 1, adRatio: 0.55f, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Oath of the Three Brothers",
         type: SkillType.Ultimate,
         description: "A devastating charge along a long line, stunning every enemy crossed.",
@@ -397,7 +397,7 @@ public sealed class SkillSeeder : ISeeder
     // OGUN (WARRIOR)
     // =====================================================
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Living Metal",
         type: SkillType.Debuff,
         description: "Ogun's attacks corrode the target's armor, stacking.",
@@ -417,7 +417,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Debuff, 8f, 4f, 0f, TargetType.Enemy, StackType.Additive, 4, adRatio: null, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: DebuffType.ArmorReduction),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Iron Edge",
         type: SkillType.Damage,
         description: "A cone strike that leaves a burning gash over time.",
@@ -438,7 +438,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.DamageOverTime, 80f, 3f, 3.5f, TargetType.AreaEnemies, StackType.RefreshDuration, 1, adRatio: 0.35f, mdRatio: null, hpRatio: null, isPeriodic: true, isInstant: false, isChannelled: true, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Blacksmith's Stride",
         type: SkillType.Mobility,
         description: "Advances while striking the ground, slowing enemies in his path.",
@@ -460,7 +460,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 110f, 0f, 4f, TargetType.AreaEnemies, StackType.None, 1, adRatio: 0.5f, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Machete Blows",
         type: SkillType.Damage,
         description: "Iron strikes that gradually wear down the enemy's guard.",
@@ -480,7 +480,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 60f, 0f, 0f, TargetType.Enemy, StackType.None, 1, adRatio: 0.6f, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Forge's Wrath",
         type: SkillType.Ultimate,
         description: "Slams his weapon down: a seismic wave in an area stuns enemies.",
@@ -505,7 +505,7 @@ public sealed class SkillSeeder : ISeeder
     // SUSANOO (WARRIOR)
     // =====================================================
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Breath of Battle",
         type: SkillType.Buff,
         description: "Every third strike releases a cutting gust around him.",
@@ -526,7 +526,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 55f, 0f, 3f, TargetType.AreaEnemies, StackType.None, 1, adRatio: 0.5f, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Gale Blade",
         type: SkillType.Damage,
         description: "Hurls a blade of wind that passes through enemies in a line.",
@@ -546,7 +546,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 200f, 0f, 0f, TargetType.AreaEnemies, StackType.None, 1, adRatio: 0.95f, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Typhoon Step",
         type: SkillType.Mobility,
         description: "A cutting dash that wounds enemies crossed.",
@@ -567,7 +567,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 150f, 0f, 0f, TargetType.Enemy, StackType.None, 1, adRatio: 0.75f, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Kusanagi Strikes",
         type: SkillType.Damage,
         description: "Swift strikes in pairs; the wind hisses with every pass.",
@@ -587,7 +587,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 60f, 0f, 0f, TargetType.Enemy, StackType.None, 1, adRatio: 0.6f, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Orochi",
         type: SkillType.Ultimate,
         description: "Summons the eight-headed serpent, which strikes nearby enemies for several seconds.",
@@ -612,7 +612,7 @@ public sealed class SkillSeeder : ISeeder
     // LOKI (ASSASSIN)
     // =====================================================
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Deceit",
         type: SkillType.Buff,
         description: "After casting a spell, Loki briefly becomes invisible.",
@@ -632,7 +632,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Buff, 0f, 1.5f, 0f, TargetType.Self, StackType.Refresh, 1, adRatio: null, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: BuffType.MovementSpeed, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Twin Blades",
         type: SkillType.Damage,
         description: "Throws two poisoned daggers in a line that sap life over time.",
@@ -653,7 +653,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.DamageOverTime, 60f, 3f, 0f, TargetType.AreaEnemies, StackType.RefreshDuration, 1, adRatio: 0.3f, mdRatio: null, hpRatio: null, isPeriodic: true, isInstant: false, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Shadow Flee",
         type: SkillType.Mobility,
         description: "Teleports away, leaving a decoy in his place.",
@@ -673,7 +673,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Mobility, 0f, 0f, 0f, TargetType.Self, StackType.None, 1, adRatio: null, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Sneaking Daggers",
         type: SkillType.Damage,
         description: "Quick strikes; a hit to the back deals bonus damage.",
@@ -693,7 +693,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 64f, 0f, 0f, TargetType.Enemy, StackType.None, 1, adRatio: 0.65f, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Trickster's Verdict",
         type: SkillType.Ultimate,
         description: "Teleports behind a designated target and delivers an execution strike amplified by their missing health.",
@@ -718,7 +718,7 @@ public sealed class SkillSeeder : ISeeder
     // SET (ASSASSIN)
     // =====================================================
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Desert's Blood",
         type: SkillType.Debuff,
         description: "Set's damage leaves a poison that lingers over time.",
@@ -738,7 +738,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.DamageOverTime, 30f, 3f, 0f, TargetType.Enemy, StackType.RefreshDuration, 1, adRatio: 0.2f, mdRatio: null, hpRatio: null, isPeriodic: true, isInstant: false, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Sandstorm",
         type: SkillType.Damage,
         description: "A cone gust that blinds enemies struck.",
@@ -759,7 +759,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Blind, 0f, 1f, 3.5f, TargetType.AreaEnemies, StackType.None, 1, adRatio: null, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: false, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Chaos Mist",
         type: SkillType.Mobility,
         description: "Dissolves into sand and reappears a short distance away.",
@@ -779,7 +779,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Mobility, 0f, 0f, 0f, TargetType.Self, StackType.None, 1, adRatio: null, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Khopesh Blows",
         type: SkillType.Damage,
         description: "Strikes charged with abrasive sand.",
@@ -799,7 +799,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 62f, 0f, 0f, TargetType.Enemy, StackType.None, 1, adRatio: 0.62f, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Set's Judgment",
         type: SkillType.Ultimate,
         description: "Descends on a designated target and executes it, harder the more wounded they are.",
@@ -823,7 +823,7 @@ public sealed class SkillSeeder : ISeeder
     // KALI (ASSASSIN)
     // =====================================================
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Blood Rapture",
         type: SkillType.Buff,
         description: "Every takedown briefly increases her attack speed.",
@@ -843,7 +843,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Buff, 0f, 5f, 0f, TargetType.Self, StackType.Refresh, 1, adRatio: null, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: BuffType.AttackSpeed, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Dance of Blades",
         type: SkillType.Damage,
         description: "Whirls in place, slashing every enemy around her; while whirling, she takes 25% less damage.",
@@ -864,7 +864,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Buff, 25f, 1.5f, 0f, TargetType.Self, StackType.None, 1, adRatio: null, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: true, buffType: BuffType.DamageReduction, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Goddess's Leap",
         type: SkillType.Mobility,
         description: "Leaps to a targeted area, striking on landing.",
@@ -885,7 +885,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 160f, 0f, 3f, TargetType.AreaEnemies, StackType.None, 1, adRatio: 0.8f, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Many Blades",
         type: SkillType.Damage,
         description: "Her many arms strike in a cascade.",
@@ -905,7 +905,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 63f, 0f, 0f, TargetType.Enemy, StackType.None, 1, adRatio: 0.63f, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Destructive Fury",
         type: SkillType.Ultimate,
         description: "Locks onto a target and delivers a flurry of blows that finishes it off if weakened.",
@@ -930,7 +930,7 @@ public sealed class SkillSeeder : ISeeder
     // CAMAZOTZ (ASSASSIN)
     // =====================================================
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Nocturnal Flight",
         type: SkillType.Buff,
         description: "Camazotz recovers 22% of damage dealt as health — a hunter of attrition, not a burst reset.",
@@ -950,7 +950,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Buff, 0f, 0f, 0f, TargetType.Self, StackType.Additive, 1, adRatio: null, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: BuffType.Lifesteal, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Blood Swarm",
         type: SkillType.Damage,
         description: "Sends a swarm of bats through enemies in a line.",
@@ -970,7 +970,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 210f, 0f, 0f, TargetType.AreaEnemies, StackType.None, 1, adRatio: 1.0f, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Raptor Dive",
         type: SkillType.Mobility,
         description: "Takes flight and dives on a targeted point.",
@@ -991,7 +991,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 150f, 0f, 3f, TargetType.AreaEnemies, StackType.None, 1, adRatio: 0.75f, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Claws and Fangs",
         type: SkillType.Damage,
         description: "Quick lacerations followed by a bite.",
@@ -1011,7 +1011,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 61f, 0f, 0f, TargetType.Enemy, StackType.None, 1, adRatio: 0.61f, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Feast of Xibalba",
         type: SkillType.Ultimate,
         description: "Locks onto a weakened target, drains it, and heals as it executes.",
@@ -1036,7 +1036,7 @@ public sealed class SkillSeeder : ISeeder
     // NYX (ASSASSIN)
     // =====================================================
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Nightfall Veil",
         type: SkillType.Buff,
         description: "In darkness, Nyx gains speed and expanded vision.",
@@ -1057,7 +1057,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Vision, 0f, 0f, 4f, TargetType.Self, StackType.None, 1, adRatio: null, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Blade of Darkness",
         type: SkillType.Damage,
         description: "Throws a blade of shadow that streaks in a straight line.",
@@ -1077,7 +1077,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 220f, 0f, 0f, TargetType.AreaEnemies, StackType.None, 1, adRatio: 1.05f, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Shadow Step",
         type: SkillType.Mobility,
         description: "Melts into darkness and resurfaces elsewhere.",
@@ -1097,7 +1097,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Mobility, 0f, 0f, 0f, TargetType.Self, StackType.None, 1, adRatio: null, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Shadow Blades",
         type: SkillType.Damage,
         description: "Silent strikes that seem to leap from the dark.",
@@ -1117,7 +1117,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 62f, 0f, 0f, TargetType.Enemy, StackType.None, 1, adRatio: 0.62f, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Everlasting Night",
         type: SkillType.Ultimate,
         description: "Plunges an area into absolute darkness, blinding enemies caught inside.",
@@ -1142,7 +1142,7 @@ public sealed class SkillSeeder : ISeeder
     // ZEUS (MAGE)
     // =====================================================
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Celestial Charge",
         type: SkillType.Debuff,
         description: "Zeus's spells mark the target; at three marks, they take an extra discharge.",
@@ -1163,7 +1163,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 55f, 0f, 0f, TargetType.Enemy, StackType.None, 1, adRatio: null, mdRatio: 0.5f, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Targeted Bolt",
         type: SkillType.Damage,
         description: "Calls down lightning on a chosen area.",
@@ -1183,7 +1183,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 242f, 0f, 0f, TargetType.Enemy, StackType.None, 1, adRatio: null, mdRatio: 1.1f, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Olympus Gale",
         type: SkillType.Mobility,
         description: "Knocks back nearby enemies with a backhand and steps away.",
@@ -1204,7 +1204,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Knockback, 0f, 1f, 4f, TargetType.AreaEnemies, StackType.None, 1, adRatio: null, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: false, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Sparks",
         type: SkillType.Damage,
         description: "Medium-range electric discharges.",
@@ -1224,7 +1224,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 66f, 0f, 0f, TargetType.Enemy, StackType.None, 1, adRatio: null, mdRatio: 0.6f, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Sky's Wrath",
         type: SkillType.Ultimate,
         description: "Unleashes a rain of lightning that jumps between enemies across a wide area.",
@@ -1248,7 +1248,7 @@ public sealed class SkillSeeder : ISeeder
     // RA (MAGE)
     // =====================================================
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Solar Fire",
         type: SkillType.Damage,
         description: "Ra's spells set the target ablaze, dealing damage over time.",
@@ -1268,7 +1268,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.DamageOverTime, 50f, 3f, 0f, TargetType.Enemy, StackType.RefreshDuration, 1, adRatio: null, mdRatio: 0.3f, hpRatio: null, isPeriodic: true, isInstant: false, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Solar Ray",
         type: SkillType.Damage,
         description: "Fires a long beam of fire in a straight line.",
@@ -1288,7 +1288,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 242f, 0f, 0f, TargetType.AreaEnemies, StackType.None, 1, adRatio: null, mdRatio: 1.05f, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Ascension",
         type: SkillType.Mobility,
         description: "Rises briefly, untouchable, and lands further away.",
@@ -1308,7 +1308,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Mobility, 0f, 0f, 0f, TargetType.Self, StackType.None, 1, adRatio: null, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Rays",
         type: SkillType.Damage,
         description: "Beams of burning light.",
@@ -1328,7 +1328,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 66f, 0f, 0f, TargetType.Enemy, StackType.None, 1, adRatio: null, mdRatio: 0.6f, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Noon Judgment",
         type: SkillType.Ultimate,
         description: "Converges light on an area, burning enemies and healing allies present.",
@@ -1353,7 +1353,7 @@ public sealed class SkillSeeder : ISeeder
     // AGNI (MAGE)
     // =====================================================
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Combustion",
         type: SkillType.Buff,
         description: "Four consecutive spells trigger an explosion on the next target struck.",
@@ -1374,7 +1374,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 55f, 0f, 0f, TargetType.Enemy, StackType.None, 1, adRatio: null, mdRatio: 0.5f, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Flame Javelin",
         type: SkillType.Damage,
         description: "Throws a spear of fire in a line.",
@@ -1394,7 +1394,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 242f, 0f, 0f, TargetType.AreaEnemies, StackType.None, 1, adRatio: null, mdRatio: 1.05f, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Blazing Trail",
         type: SkillType.Mobility,
         description: "Leaps away, leaving a trail of flame on the ground.",
@@ -1415,7 +1415,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.ZoneControl, 0f, 3f, 4f, TargetType.AreaEnemies, StackType.None, 1, adRatio: null, mdRatio: null, hpRatio: null, isPeriodic: true, isInstant: false, isChannelled: true, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Ember Spit",
         type: SkillType.Damage,
         description: "Throws small flames.",
@@ -1435,7 +1435,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 66f, 0f, 0f, TargetType.Enemy, StackType.None, 1, adRatio: null, mdRatio: 0.6f, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Pillar of Fire",
         type: SkillType.Ultimate,
         description: "A column of fire erupts on an area, launching enemies into the air.",
@@ -1460,7 +1460,7 @@ public sealed class SkillSeeder : ISeeder
     // RAIJIN (MAGE)
     // =====================================================
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Storm's Rhythm",
         type: SkillType.Buff,
         description: "Every spell briefly accelerates the casting of the next one.",
@@ -1480,7 +1480,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Buff, 0f, 3f, 0f, TargetType.Self, StackType.Refresh, 1, adRatio: null, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: BuffType.CooldownReduction, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Thunderclap",
         type: SkillType.Damage,
         description: "Sends a shockwave in a cone in front of him.",
@@ -1500,7 +1500,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 242f, 0f, 3.5f, TargetType.AreaEnemies, StackType.None, 1, adRatio: null, mdRatio: 1.05f, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Thunder Step",
         type: SkillType.Mobility,
         description: "Moves in a flash of lightning toward a direction.",
@@ -1520,7 +1520,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Mobility, 0f, 0f, 0f, TargetType.Self, StackType.None, 1, adRatio: null, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Drum Rolls",
         type: SkillType.Damage,
         description: "Strikes the air with his drumsticks, sending sonic waves.",
@@ -1540,7 +1540,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 66f, 0f, 0f, TargetType.Enemy, StackType.None, 1, adRatio: null, mdRatio: 0.6f, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Drum Fury",
         type: SkillType.Ultimate,
         description: "Calls lightning onto an area, stunning enemies struck.",
@@ -1565,7 +1565,7 @@ public sealed class SkillSeeder : ISeeder
     // MARDUK (MAGE)
     // =====================================================
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Tablets of Destiny",
         type: SkillType.Buff,
         description: "Marduk's spells against a restrained target deal bonus damage; he trades raw power for longer, more frequent restraints.",
@@ -1585,7 +1585,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Buff, 0f, 0f, 0f, TargetType.Self, StackType.Additive, 1, adRatio: null, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: BuffType.AbilityPower, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Net of the Winds",
         type: SkillType.Damage,
         description: "Throws a net in a line that roots the first enemy caught.",
@@ -1606,7 +1606,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 218f, 0f, 0f, TargetType.Enemy, StackType.None, 1, adRatio: null, mdRatio: 1.0f, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Primordial Breath",
         type: SkillType.Mobility,
         description: "Retreats while blowing a gust that slows pursuers.",
@@ -1627,7 +1627,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Slow, 30f, 1.1f, 4f, TargetType.AreaEnemies, StackType.None, 1, adRatio: null, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: false, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Shards of Power",
         type: SkillType.Damage,
         description: "Throws fragments of primordial energy.",
@@ -1647,7 +1647,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 66f, 0f, 0f, TargetType.Enemy, StackType.None, 1, adRatio: null, mdRatio: 0.6f, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Seal of Tiamat",
         type: SkillType.Ultimate,
         description: "Seals an area: enemies inside are slowed and take increasing damage.",
@@ -1673,7 +1673,7 @@ public sealed class SkillSeeder : ISeeder
     // HERAKLES (TANK)
     // =====================================================
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Hero's Endurance",
         type: SkillType.Buff,
         description: "Every hit taken briefly hardens Herakles, reducing subsequent damage.",
@@ -1693,7 +1693,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Buff, 0f, 2f, 0f, TargetType.Self, StackType.RefreshDuration, 1, adRatio: null, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: BuffType.DamageReduction, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Nemean Grip",
         type: SkillType.Control,
         description: "Throws his grip in a straight line: the first enemy struck is pulled to him.",
@@ -1714,7 +1714,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 220f, 0f, 0f, TargetType.Enemy, StackType.None, 1, adRatio: 0.5f, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Lion's Charge",
         type: SkillType.Mobility,
         description: "Charges forward, bowling over and stunning the first enemy struck.",
@@ -1736,7 +1736,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 130f, 0f, 0f, TargetType.Enemy, StackType.None, 1, adRatio: 0.4f, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Club Blows",
         type: SkillType.Damage,
         description: "Crushing, slow strikes.",
@@ -1756,7 +1756,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 60f, 0f, 0f, TargetType.Enemy, StackType.None, 1, adRatio: 0.55f, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Twelve Labors",
         type: SkillType.Ultimate,
         description: "Anchors himself: for a few seconds, deals heavy area damage and resists enormously.",
@@ -1781,7 +1781,7 @@ public sealed class SkillSeeder : ISeeder
     // YMIR (TANK)
     // =====================================================
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Flesh of Ice",
         type: SkillType.Shield,
         description: "While standing still, Ymir regenerates a shield of frost.",
@@ -1801,7 +1801,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Shield, 60f, 3f, 0f, TargetType.Self, StackType.RefreshDuration, 1, adRatio: null, mdRatio: null, hpRatio: 0.02f, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Glacial Shard",
         type: SkillType.Damage,
         description: "Throws an ice spike in a line that slows the target.",
@@ -1822,7 +1822,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Slow, 30f, 1f, 0f, TargetType.Enemy, StackType.None, 1, adRatio: null, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: false, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Wall of Frost",
         type: SkillType.Control,
         description: "Raises a wall of ice on the ground to block passage.",
@@ -1842,7 +1842,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.ZoneControl, 0f, 6f, 3f, TargetType.Ground, StackType.None, 1, adRatio: null, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: true, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Frost Fists",
         type: SkillType.Damage,
         description: "Heavy blows that numb with cold.",
@@ -1862,7 +1862,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 60f, 0f, 0f, TargetType.Enemy, StackType.None, 1, adRatio: 0.55f, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Grip of Frost",
         type: SkillType.Ultimate,
         description: "Freezes enemies in a nearby area in place for a short time.",
@@ -1886,7 +1886,7 @@ public sealed class SkillSeeder : ISeeder
     // GEB (TANK)
     // =====================================================
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Stone Skin",
         type: SkillType.Buff,
         description: "Geb's telluric mass reduces the crowd control effects he suffers.",
@@ -1906,7 +1906,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Buff, 0f, 0f, 0f, TargetType.Self, StackType.Additive, 1, adRatio: null, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: BuffType.Tenacity, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Telluric Shard",
         type: SkillType.Damage,
         description: "Throws a rock in a line that stuns the first target.",
@@ -1927,7 +1927,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Stun, 0f, 1f, 0f, TargetType.Enemy, StackType.None, 1, adRatio: null, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: false, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Earthen Aegis",
         type: SkillType.Shield,
         description: "Wraps a targeted ally in a protective casing of stone.",
@@ -1947,7 +1947,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Shield, 150f, 0f, 0f, TargetType.Ally, StackType.None, 1, adRatio: null, mdRatio: null, hpRatio: 0.06f, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Stone Fists",
         type: SkillType.Damage,
         description: "Massive blows of rock.",
@@ -1967,7 +1967,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 60f, 0f, 0f, TargetType.Enemy, StackType.None, 1, adRatio: 0.55f, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Cataclysm",
         type: SkillType.Ultimate,
         description: "Shakes a wide area, launching enemies into the air.",
@@ -1992,7 +1992,7 @@ public sealed class SkillSeeder : ISeeder
     // KUMBHAKARNA (TANK)
     // =====================================================
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Giant's Slumber",
         type: SkillType.Buff,
         description: "Standing still, Kumbhakarna builds power; his next strike is amplified.",
@@ -2012,7 +2012,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Buff, 0f, 0f, 0f, TargetType.Self, StackType.Additive, 1, adRatio: null, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: BuffType.AttackDamage, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Great Sweep",
         type: SkillType.Damage,
         description: "Sweeps a cone in front of him, knocking enemies back.",
@@ -2033,7 +2033,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Knockback, 0f, 1f, 3.5f, TargetType.AreaEnemies, StackType.None, 1, adRatio: null, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: false, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Ponderous Stride",
         type: SkillType.Mobility,
         description: "Advances heavily, unaffected by restraints while moving.",
@@ -2053,7 +2053,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Mobility, 0f, 0f, 0f, TargetType.Self, StackType.None, 1, adRatio: null, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Massive Backhand",
         type: SkillType.Damage,
         description: "Slow but devastating blows.",
@@ -2073,7 +2073,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 60f, 0f, 0f, TargetType.Enemy, StackType.None, 1, adRatio: 0.55f, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Terrible Awakening",
         type: SkillType.Ultimate,
         description: "Wakes with a crash: stuns and puts to sleep the enemies of a wide area.",
@@ -2098,7 +2098,7 @@ public sealed class SkillSeeder : ISeeder
     // GILGAMESH (TANK)
     // =====================================================
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Two-Thirds Divine",
         type: SkillType.Buff,
         description: "Gilgamesh regenerates health when surrounded by several enemies.",
@@ -2118,7 +2118,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Buff, 0f, 0f, 0f, TargetType.Self, StackType.Additive, 1, adRatio: null, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: BuffType.Lifesteal, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Celestial Slash",
         type: SkillType.Damage,
         description: "Brings his axe down in a line, wounding enemies aligned.",
@@ -2138,7 +2138,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 220f, 0f, 0f, TargetType.AreaEnemies, StackType.None, 1, adRatio: 0.6f, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Charge of Uruk",
         type: SkillType.Mobility,
         description: "Rushes to a point and taunts nearby enemies on arrival.",
@@ -2159,7 +2159,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Taunt, 0f, 1f, 3.5f, TargetType.AreaEnemies, StackType.None, 1, adRatio: null, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: false, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Royal Blows",
         type: SkillType.Damage,
         description: "Authoritative axe strikes.",
@@ -2179,7 +2179,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 60f, 0f, 0f, TargetType.Enemy, StackType.None, 1, adRatio: 0.55f, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "King's Judgment",
         type: SkillType.Ultimate,
         description: "Challenges an area: enemies are forced to attack him and see their damage reduced.",
@@ -2204,7 +2204,7 @@ public sealed class SkillSeeder : ISeeder
     // FREYJA (SUPPORT)
     // =====================================================
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Vanir's Favor",
         type: SkillType.Shield,
         description: "Freyja's heals also grant a light shield to the target.",
@@ -2224,7 +2224,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Shield, 60f, 3f, 0f, TargetType.Ally, StackType.RefreshDuration, 1, adRatio: null, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Valkyries' Blessing",
         type: SkillType.Buff,
         description: "Strengthens a targeted ally, increasing their damage briefly.",
@@ -2244,7 +2244,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Buff, 15f, 3f, 0f, TargetType.Ally, StackType.None, 1, adRatio: null, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: BuffType.AttackDamage, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Falcon Flight",
         type: SkillType.Mobility,
         description: "Dons her feathered cloak and streaks toward a direction.",
@@ -2264,7 +2264,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Mobility, 0f, 0f, 0f, TargetType.Self, StackType.None, 1, adRatio: null, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Golden Shards",
         type: SkillType.Damage,
         description: "Throws shards of warm light.",
@@ -2284,7 +2284,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 60f, 0f, 0f, TargetType.Enemy, StackType.None, 1, adRatio: null, mdRatio: 0.5f, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Dawn of Folkvangr",
         type: SkillType.Ultimate,
         description: "Heals allies in an area and slows enemies present.",
@@ -2309,7 +2309,7 @@ public sealed class SkillSeeder : ISeeder
     // ISIS (SUPPORT)
     // =====================================================
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Ancestral Magic",
         type: SkillType.Buff,
         description: "Isis's spells slightly reduce their own cooldown when they hit an ally.",
@@ -2329,7 +2329,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Buff, 0f, 0f, 0f, TargetType.Self, StackType.Additive, 1, adRatio: null, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: BuffType.CooldownReduction, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Healing Wing",
         type: SkillType.Heal,
         description: "Spreads a wing that heals a targeted ally.",
@@ -2349,7 +2349,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Heal, 180f, 0f, 0f, TargetType.Ally, StackType.None, 1, adRatio: null, mdRatio: 0.8f, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Veil of Isis",
         type: SkillType.Mobility,
         description: "Wraps herself in a veil and moves, protected by a shield.",
@@ -2370,7 +2370,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Shield, 150f, 0f, 0f, TargetType.Self, StackType.None, 1, adRatio: null, mdRatio: 0.6f, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Breath of Life",
         type: SkillType.Damage,
         description: "Sends an offensive curative breeze.",
@@ -2390,7 +2390,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 60f, 0f, 0f, TargetType.Enemy, StackType.None, 1, adRatio: null, mdRatio: 0.5f, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Osiris's Resurrection",
         type: SkillType.Ultimate,
         description: "Marks an ally: if they fall within the next few seconds, they are reborn with part of their health.",
@@ -2415,7 +2415,7 @@ public sealed class SkillSeeder : ISeeder
     // APHRODITE (SUPPORT)
     // =====================================================
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Grace",
         type: SkillType.Heal,
         description: "Aphrodite and the ally she is bonded to slowly regenerate health.",
@@ -2435,7 +2435,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.HealOverTime, 40f, 3f, 0f, TargetType.Self, StackType.RefreshDuration, 1, adRatio: null, mdRatio: null, hpRatio: null, isPeriodic: true, isInstant: false, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Embrace",
         type: SkillType.Heal,
         description: "Bonds to a targeted ally: while the bond holds, she heals them from a distance.",
@@ -2456,7 +2456,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Buff, 0f, 4f, 0f, TargetType.Ally, StackType.None, 1, adRatio: null, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: BuffType.AttackDamage, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Flight of Doves",
         type: SkillType.Mobility,
         description: "Rises on a flight of doves toward a direction.",
@@ -2476,7 +2476,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Mobility, 0f, 0f, 0f, TargetType.Self, StackType.None, 1, adRatio: null, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Ardent Kisses",
         type: SkillType.Damage,
         description: "Sends darts of passion.",
@@ -2496,7 +2496,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 60f, 0f, 0f, TargetType.Enemy, StackType.None, 1, adRatio: null, mdRatio: 0.5f, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Intoxicating Charm",
         type: SkillType.Ultimate,
         description: "Enthralls enemies in a cone, charming them toward her briefly.",
@@ -2520,7 +2520,7 @@ public sealed class SkillSeeder : ISeeder
     // GUANYIN (SUPPORT)
     // =====================================================
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Compassion",
         type: SkillType.Buff,
         description: "Healing an ally below a health threshold amplifies the heal.",
@@ -2540,7 +2540,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Buff, 0f, 0f, 0f, TargetType.Self, StackType.Additive, 1, adRatio: null, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: BuffType.HealingPower, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Willow Water",
         type: SkillType.Heal,
         description: "Pours a curative stream on a targeted ally, cleansing a weakening effect.",
@@ -2561,7 +2561,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Utility, 0f, 0f, 0f, TargetType.Ally, StackType.None, 1, adRatio: null, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Lotus Step",
         type: SkillType.Mobility,
         description: "Glides on a lotus toward a direction.",
@@ -2581,7 +2581,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Mobility, 0f, 0f, 0f, TargetType.Self, StackType.None, 1, adRatio: null, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Jade Droplets",
         type: SkillType.Damage,
         description: "Throws drops of blessed water.",
@@ -2601,7 +2601,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 60f, 0f, 0f, TargetType.Enemy, StackType.None, 1, adRatio: null, mdRatio: 0.5f, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Ocean of Mercy",
         type: SkillType.Ultimate,
         description: "Rains soothing water on an area, healing allies and slowing enemies.",
@@ -2626,7 +2626,7 @@ public sealed class SkillSeeder : ISeeder
     // BRIGID (SUPPORT)
     // =====================================================
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Eternal Flame",
         type: SkillType.Shield,
         description: "Brigid's shields burn enemies who strike the protected ally.",
@@ -2647,7 +2647,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 50f, 0f, 0f, TargetType.Enemy, StackType.None, 1, adRatio: null, mdRatio: 0.4f, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Forge Shield",
         type: SkillType.Shield,
         description: "Places a burning shield on a targeted ally.",
@@ -2667,7 +2667,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Shield, 200f, 0f, 0f, TargetType.Ally, StackType.None, 1, adRatio: null, mdRatio: 0.8f, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Ember Breath",
         type: SkillType.Mobility,
         description: "Moves in a burst of sparks.",
@@ -2687,7 +2687,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Mobility, 0f, 0f, 0f, TargetType.Self, StackType.None, 1, adRatio: null, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Sacred Embers",
         type: SkillType.Damage,
         description: "Throws sparks from the forge.",
@@ -2707,7 +2707,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 60f, 0f, 0f, TargetType.Enemy, StackType.None, 1, adRatio: null, mdRatio: 0.5f, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Inspiring Blaze",
         type: SkillType.Ultimate,
         description: "Sets an area ablaze: strengthens allies present and burns enemies over time.",
@@ -2732,7 +2732,7 @@ public sealed class SkillSeeder : ISeeder
     // ARTEMIS (RANGER)
     // =====================================================
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Huntress's Eye",
         type: SkillType.Debuff,
         description: "Repeated shots on the same target mark it, revealing its position.",
@@ -2753,7 +2753,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Vision, 0f, 3f, 0f, TargetType.Enemy, StackType.RefreshDuration, 1, adRatio: null, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Piercing Arrow",
         type: SkillType.Damage,
         description: "Looses a shaft that pierces enemies in a line.",
@@ -2773,7 +2773,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 253f, 0f, 0f, TargetType.AreaEnemies, StackType.None, 1, adRatio: 1.2f, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Doe's Leap",
         type: SkillType.Mobility,
         description: "A light leap to reposition.",
@@ -2793,7 +2793,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Mobility, 0f, 0f, 0f, TargetType.Self, StackType.None, 1, adRatio: null, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Lunar Shots",
         type: SkillType.Damage,
         description: "Fast, precise shots at long range.",
@@ -2813,7 +2813,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 69f, 0f, 0f, TargetType.Enemy, StackType.None, 1, adRatio: 0.65f, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Arrow of the Moon",
         type: SkillType.Ultimate,
         description: "Aims at a designated target and fells it with a shot that executes if weakened.",
@@ -2837,7 +2837,7 @@ public sealed class SkillSeeder : ISeeder
     // RAMA (RANGER)
     // =====================================================
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Prince's Precision",
         type: SkillType.Buff,
         description: "Rama's shots on a distant target deal bonus damage.",
@@ -2857,7 +2857,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Buff, 0f, 0f, 0f, TargetType.Self, StackType.Additive, 1, adRatio: null, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: BuffType.AttackDamage, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Blazing Shaft",
         type: SkillType.Damage,
         description: "Looses a fire arrow that crosses a line and burns over time.",
@@ -2878,7 +2878,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.DamageOverTime, 60f, 3f, 0f, TargetType.AreaEnemies, StackType.RefreshDuration, 1, adRatio: 0.3f, mdRatio: null, hpRatio: null, isPeriodic: true, isInstant: false, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Prince's Step",
         type: SkillType.Mobility,
         description: "Hops back lightly while still firing.",
@@ -2899,7 +2899,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 150f, 0f, 0f, TargetType.Enemy, StackType.None, 1, adRatio: 0.7f, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Arrows of Kodanda",
         type: SkillType.Damage,
         description: "Powerful shots at very long range.",
@@ -2919,7 +2919,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 69f, 0f, 0f, TargetType.Enemy, StackType.None, 1, adRatio: 0.65f, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Brahmastra",
         type: SkillType.Ultimate,
         description: "Draws his bow and releases the divine arrow, crossing the whole map in a line and executing the weak.",
@@ -2944,7 +2944,7 @@ public sealed class SkillSeeder : ISeeder
     // HOUYI (RANGER)
     // =====================================================
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Nine Suns",
         type: SkillType.Damage,
         description: "Every arrow builds heat which, at a threshold, ignites the target.",
@@ -2964,7 +2964,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.DamageOverTime, 40f, 3f, 0f, TargetType.Enemy, StackType.Additive, 3, adRatio: 0.2f, mdRatio: null, hpRatio: null, isPeriodic: true, isInstant: false, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Solar Arrow",
         type: SkillType.Damage,
         description: "Looses a piercing shaft of fire in a line.",
@@ -2984,7 +2984,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 253f, 0f, 0f, TargetType.AreaEnemies, StackType.None, 1, adRatio: 1.2f, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Hunter's Roll",
         type: SkillType.Mobility,
         description: "A quick roll to dodge.",
@@ -3004,7 +3004,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Mobility, 0f, 0f, 0f, TargetType.Self, StackType.None, 1, adRatio: null, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Burning Arrows",
         type: SkillType.Damage,
         description: "Scorching shots at long range.",
@@ -3024,7 +3024,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 69f, 0f, 0f, TargetType.Enemy, StackType.None, 1, adRatio: 0.65f, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Volley of Ten Suns",
         type: SkillType.Ultimate,
         description: "Fires a rain of blazing arrows onto a targeted area.",
@@ -3048,7 +3048,7 @@ public sealed class SkillSeeder : ISeeder
     // ULLR (RANGER)
     // =====================================================
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Winter's Favor",
         type: SkillType.Buff,
         description: "Alternating bow and blades strengthens Ullr's next form.",
@@ -3068,7 +3068,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Buff, 0f, 0f, 0f, TargetType.Self, StackType.Additive, 1, adRatio: null, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: BuffType.AttackSpeed, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Piercing Shaft",
         type: SkillType.Damage,
         description: "Looses a shaft that pierces a line of enemies.",
@@ -3088,7 +3088,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 253f, 0f, 0f, TargetType.AreaEnemies, StackType.None, 1, adRatio: 1.2f, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Icy Glide",
         type: SkillType.Mobility,
         description: "Glides on his skis toward a direction.",
@@ -3108,7 +3108,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Mobility, 0f, 0f, 0f, TargetType.Self, StackType.None, 1, adRatio: null, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Yew Arrows",
         type: SkillType.Damage,
         description: "Precise shots at long range.",
@@ -3128,7 +3128,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 69f, 0f, 0f, TargetType.Enemy, StackType.None, 1, adRatio: 0.65f, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Duelist's Challenge",
         type: SkillType.Ultimate,
         description: "Draws his bow for a charged shot at very long range: high damage that ignores part of the target's resistances. A one-sided duel, not an execute on a weakened target.",
@@ -3152,7 +3152,7 @@ public sealed class SkillSeeder : ISeeder
     // NEITH (RANGER)
     // =====================================================
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Thread of Fate",
         type: SkillType.Debuff,
         description: "Neith's shots leave a thread on the target; striking an already-tethered target restrains it further.",
@@ -3172,7 +3172,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Debuff, 0f, 3f, 0f, TargetType.Enemy, StackType.Additive, 2, adRatio: null, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: DebuffType.MovementSpeedReduction),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Hunting Shaft",
         type: SkillType.Damage,
         description: "Looses a piercing arrow in a line.",
@@ -3192,7 +3192,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 253f, 0f, 0f, TargetType.AreaEnemies, StackType.None, 1, adRatio: 1.2f, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Weaver's Step",
         type: SkillType.Mobility,
         description: "Retreats while weaving a thread that slows pursuers.",
@@ -3213,7 +3213,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Slow, 30f, 1f, 4f, TargetType.AreaEnemies, StackType.None, 1, adRatio: null, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: false, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Woven Arrows",
         type: SkillType.Damage,
         description: "Long-range shots fletched with thread.",
@@ -3233,7 +3233,7 @@ public sealed class SkillSeeder : ISeeder
             Effect(EffectType.Damage, 69f, 0f, 0f, TargetType.Enemy, StackType.None, 1, adRatio: 0.65f, mdRatio: null, hpRatio: null, isPeriodic: false, isInstant: true, isChannelled: false, buffType: null, debuffType: null),
         });
 
-    await CreateAsync(ct, system,
+    await CreateAsync(ct, System,
         name: "Web of the World",
         type: SkillType.Ultimate,
         description: "Weaves a web on the ground over an area: enemies caught are rooted.",
@@ -3263,7 +3263,7 @@ public sealed class SkillSeeder : ISeeder
 
   private async Task CreateAsync(
       CancellationToken ct,
-      string system,
+      string System,
       string name,
       SkillType type,
       string description,
@@ -3272,7 +3272,7 @@ public sealed class SkillSeeder : ISeeder
       BaseStatsParams baseStats)
   {
     var skill = _skillFactory.Create();
-    skill.Define(name, type, system);
+    skill.Define(name, type, System);
 
     var stats = _statsFactory.Create();
 
@@ -3287,7 +3287,7 @@ public sealed class SkillSeeder : ISeeder
         baseStats.ChannelDuration,
         baseStats.CrowdControlDuration,
         baseStats.Range,
-        system);
+        System);
 
     skill.SetBaseStats(stats);
 
@@ -3314,14 +3314,14 @@ public sealed class SkillSeeder : ISeeder
           p.IsChannelled,
           p.BuffType,
           p.DebuffType,
-          system);
+          System);
 
       skill.AddEffect(effect);
       await _effects.AddAsync(effect, ct);
     }
 
     var lore = _loreFactory.Create();
-    lore.Define(skill.Id, description, visualExplanation, system);
+    lore.Define(skill.Id, description, visualExplanation, System);
     await _lore.AddAsync(lore, ct);
   }
 

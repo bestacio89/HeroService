@@ -90,12 +90,12 @@ public sealed class SkillController : ControllerBase
       [FromQuery] Guid[]? ids,
       CancellationToken cancellationToken)
   {
-    const int maximumBatchSize = 100;
+    const int MaximumBatchSize = 100;
 
     var requestedIds = ids ?? [];
 
-    if (requestedIds.Length > maximumBatchSize)
-      return BadRequest($"A maximum of {maximumBatchSize} skill IDs is supported.");
+    if (requestedIds.Length > MaximumBatchSize)
+      return BadRequest($"A maximum of {MaximumBatchSize} skill IDs is supported.");
 
     var result = await _dispatcher.SendAsync(
         new GetSkillLookupsQuery(requestedIds),

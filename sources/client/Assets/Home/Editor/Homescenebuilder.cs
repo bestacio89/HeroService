@@ -671,11 +671,11 @@ public static class HomeSceneBuilder
 
     private static HeroCollectionItemView GetOrCreateHeroCollectionItemPrefab()
     {
-        const string path = "Assets/Home/Prefabs/HerocollectionItem.prefab";
-        HeroCollectionItemView existing = AssetDatabase.LoadAssetAtPath<HeroCollectionItemView>(path);
+        const string Path = "Assets/Home/Prefabs/HerocollectionItem.prefab";
+        HeroCollectionItemView existing = AssetDatabase.LoadAssetAtPath<HeroCollectionItemView>(Path);
         if (existing != null)
         {
-            GameObject prefabContents = PrefabUtility.LoadPrefabContents(path);
+            GameObject prefabContents = PrefabUtility.LoadPrefabContents(Path);
             try
             {
                 prefabContents.GetComponent<RectTransform>().sizeDelta = new Vector2(320, 400);
@@ -690,14 +690,14 @@ public static class HomeSceneBuilder
                 SetPrefabTextSize(prefabContents.transform, "PantheonTag", 24);
                 SetPrefabTextColor(prefabContents.transform, "HeroClass", MutedTextColor);
                 SetPrefabTextColor(prefabContents.transform, "PantheonTag", AccentColor);
-                PrefabUtility.SaveAsPrefabAsset(prefabContents, path);
+                PrefabUtility.SaveAsPrefabAsset(prefabContents, Path);
             }
             finally
             {
                 PrefabUtility.UnloadPrefabContents(prefabContents);
             }
 
-            return AssetDatabase.LoadAssetAtPath<HeroCollectionItemView>(path);
+            return AssetDatabase.LoadAssetAtPath<HeroCollectionItemView>(Path);
         }
 
         EnsureFolder("Assets/Home/Prefabs");
@@ -727,7 +727,7 @@ public static class HomeSceneBuilder
         SetPrivateField(view, "pantheonTagText", pantheonText);
         SetPrivateField(view, "button", button);
 
-        GameObject savedPrefab = PrefabUtility.SaveAsPrefabAsset(root, path);
+        GameObject savedPrefab = PrefabUtility.SaveAsPrefabAsset(root, Path);
         Object.DestroyImmediate(root);
 
         return savedPrefab.GetComponent<HeroCollectionItemView>();
@@ -735,11 +735,11 @@ public static class HomeSceneBuilder
 
     private static PantheonFilterChipView GetOrCreatePantheonFilterChipPrefab()
     {
-        const string path = "Assets/Home/Prefabs/PantheonFilterchip.prefab";
-        PantheonFilterChipView existing = AssetDatabase.LoadAssetAtPath<PantheonFilterChipView>(path);
+        const string Path = "Assets/Home/Prefabs/PantheonFilterchip.prefab";
+        PantheonFilterChipView existing = AssetDatabase.LoadAssetAtPath<PantheonFilterChipView>(Path);
         if (existing != null)
         {
-            GameObject prefabContents = PrefabUtility.LoadPrefabContents(path);
+            GameObject prefabContents = PrefabUtility.LoadPrefabContents(Path);
             try
             {
                 prefabContents.GetComponent<RectTransform>().sizeDelta = new Vector2(170, 88);
@@ -764,14 +764,14 @@ public static class HomeSceneBuilder
                     }
                 }
 
-                PrefabUtility.SaveAsPrefabAsset(prefabContents, path);
+                PrefabUtility.SaveAsPrefabAsset(prefabContents, Path);
             }
             finally
             {
                 PrefabUtility.UnloadPrefabContents(prefabContents);
             }
 
-            return AssetDatabase.LoadAssetAtPath<PantheonFilterChipView>(path);
+            return AssetDatabase.LoadAssetAtPath<PantheonFilterChipView>(Path);
         }
 
         EnsureFolder("Assets/Home/Prefabs");
@@ -800,7 +800,7 @@ public static class HomeSceneBuilder
         SetPrivateField(view, "selectedIndicator", indicatorGo);
         SetPrivateField(view, "button", button);
 
-        GameObject savedPrefab = PrefabUtility.SaveAsPrefabAsset(root, path);
+        GameObject savedPrefab = PrefabUtility.SaveAsPrefabAsset(root, Path);
         Object.DestroyImmediate(root);
 
         return savedPrefab.GetComponent<PantheonFilterChipView>();
@@ -1036,9 +1036,9 @@ public static class HomeSceneBuilder
         SetAnchors(rt, new Vector2(0f, NavBarHeightRatio), Vector2.one);
     }
 
-    private static void EnsureFolder(string path)
+    private static void EnsureFolder(string Path)
     {
-        if (AssetDatabase.IsValidFolder(path))
+        if (AssetDatabase.IsValidFolder(Path))
         {
             return;
         }
