@@ -65,7 +65,6 @@ builder.Services.AddHeroServiceClients(
     configureHttpClient: client =>
     {
         client.Timeout = TimeSpan.FromSeconds(30);
-        client.DefaultRequestHeaders.Add("X-Client", "HeroService.Admin");
         ConfigureDevelopmentOperator(client);
     });
 
