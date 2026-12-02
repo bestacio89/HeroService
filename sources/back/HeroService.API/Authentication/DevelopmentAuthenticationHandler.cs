@@ -6,8 +6,8 @@ using Microsoft.Extensions.Options;
 namespace HeroService.API.Authentication;
 
 /// <summary>
-/// Provides explicit, header-selected identities only when Development authentication
-/// is explicitly enabled in the Development environment. Never registered in Production.
+/// Provides local identities only when Development authentication is explicitly
+/// enabled in the Development environment. Never registered in Production.
 /// </summary>
 public sealed class DevelopmentAuthenticationHandler : AuthenticationHandler<AuthenticationSchemeOptions>
 {
@@ -35,6 +35,13 @@ public sealed class DevelopmentAuthenticationHandler : AuthenticationHandler<Aut
     protected override Task<AuthenticateResult> HandleAuthenticateAsync()
     {
         var requestedIdentity = Request.Headers[IdentityHeader].ToString();
+
+        if (string.IsNullOrWhiteSpace(requestedIdentity))
+        {
+            requestedIdentity = _configuration["Authentication:Development:DefaultIdentity"]
+                ?? string.Empty;
+        }
+
         var expectedIdentity = Scheme.Name switch
         {
             HeroServiceAuthenticationSchemes.Player => "player",
@@ -65,7 +72,9 @@ public sealed class DevelopmentAuthenticationHandler : AuthenticationHandler<Aut
         if (expectedIdentity == "operator")
         {
             var roles = Request.Headers[RolesHeader]
-                .SelectMany(value => (value ?? string.Empty).Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries));
+                .SelectMany(value => (value ?? string.Empty).Split(
+                    ',',
+                    StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries));
 
             claims.AddRange(roles.Select(role => new Claim(roleClaimType, role)));
         }
