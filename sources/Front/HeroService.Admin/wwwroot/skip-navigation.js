@@ -31,7 +31,12 @@ document.addEventListener(
             window.history.pushState(null, "", targetHash);
         }
 
-        mainContent.focus();
+        // Blazor may complete an interactive render in the same event turn.
+        // Move focus after that render so it cannot immediately be displaced.
+        window.requestAnimationFrame(() => {
+            mainContent.focus({ preventScroll: true });
+            mainContent.scrollIntoView({ block: "start" });
+        });
     },
     true
 );

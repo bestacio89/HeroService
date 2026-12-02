@@ -106,6 +106,15 @@ public sealed class HeroServiceJwtAuthenticationTests : IAsyncLifetime
 
     [Fact]
     [Trait("Category", "Integration")]
+    public async Task AnonymousProductionRequest_IsRejected()
+    {
+        using var response = await _client.GetAsync("/catalogue");
+
+        response.StatusCode.Should().Be(System.Net.HttpStatusCode.Unauthorized);
+    }
+
+    [Fact]
+    [Trait("Category", "Integration")]
     public async Task ValidPlayerJwt_IsAcceptedForCatalogueReads()
     {
         using var request = CreateBearerRequest(

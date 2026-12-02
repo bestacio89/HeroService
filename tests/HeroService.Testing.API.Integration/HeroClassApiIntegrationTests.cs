@@ -23,12 +23,12 @@ public sealed class HeroClassApiIntegrationTests : IClassFixture<HeroServiceApiF
 
     [Fact]
     [Trait("Category", "Integration")]
-    public async Task AnonymousRequests_AreRejected()
+    public async Task DevelopmentRequestsWithoutIdentityHeaders_UseConfiguredOperator()
     {
-        using var anonymousClient = _fixture.Factory.CreateClient();
-        using var response = await anonymousClient.GetAsync("/api/v1/hero-classes");
+        using var developmentClient = _fixture.Factory.CreateClient();
+        using var response = await developmentClient.GetAsync("/api/v1/hero-classes");
 
-        response.StatusCode.Should().Be(HttpStatusCode.Unauthorized);
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
     }
 
     [Fact]
