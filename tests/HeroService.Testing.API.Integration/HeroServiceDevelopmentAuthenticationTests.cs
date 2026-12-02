@@ -36,6 +36,8 @@ public sealed class HeroServiceDevelopmentAuthenticationTests : IAsyncLifetime
         };
 
         _host = new HostBuilder()
+            .ConfigureAppConfiguration((_, configurationBuilder) =>
+                configurationBuilder.AddConfiguration(configuration))
             .ConfigureWebHost(webHost => webHost
                 .UseTestServer()
                 .ConfigureServices(services =>
