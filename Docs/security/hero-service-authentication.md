@@ -49,7 +49,11 @@ The development authentication handler is available only when both conditions ar
 1. The host environment is `Development`.
 2. `Authentication:Development:Enabled=true` is explicitly configured.
 
-It is not registered in Production. It accepts explicit request headers for local and integration testing:
+It is not registered in Production. The API's `appsettings.Development.json` sets `Authentication:Development:DefaultIdentity=operator`. Consequently, ordinary local Development requests without JWTs or development identity headers are authenticated as the synthetic local operator. This makes API exploration (including Scalar's Try It Out requests) work without weakening the Production authentication configuration.
+
+The Admin application sends an explicit local operator identity through its typed and operational `HttpClient` instances. The configured local subject and release-management role are defined in the Admin Development settings.
+
+For integration tests, the identity can still be selected per request:
 
 ```text
 X-HeroService-Development-Identity: player
@@ -64,7 +68,9 @@ X-HeroService-Development-Subject: local-operator-1
 X-HeroService-Development-Roles: HeroCatalogue.ReleaseManagement
 ```
 
-Omit the identity header to test unauthenticated requests. Use `player` to test player restrictions and `operator` to test administrative access. Both the Development host environment and `Authentication:Development:Enabled=true` are required. The repository's `appsettings.Development.json` enables this local-only mechanism for developer convenience. Never deploy that configuration file or set `ASPNETCORE_ENVIRONMENT=Development` in a publicly reachable environment.
+An explicit identity header overrides the configured default. A player identity therefore remains a player and cannot inherit operator permissions. The default local operator receives no release-management role unless that role is explicitly supplied by the Admin client or request.
+
+The local default operator is a deliberate Development-only convenience, not an authentication mechanism for deployed environments. Never deploy either Development settings file or set `ASPNETCORE_ENVIRONMENT=Development` in a publicly reachable environment. Production continues to register only the independently validated JWT bearer schemes.
 
 ## UserService integration boundary
 
