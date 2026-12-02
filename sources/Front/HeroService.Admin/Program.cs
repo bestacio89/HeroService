@@ -27,6 +27,34 @@ builder.Services.AddMudServices(config =>
 builder.Services.AddSingleton(GameTheme.Create());
 
 // =========================================
+// DEVELOPMENT HTTP IDENTITY
+// =========================================
+void ConfigureDevelopmentOperator(HttpClient client)
+{
+    if (!builder.Environment.IsDevelopment())
+        return;
+
+    var authentication = builder.Configuration.GetSection("Authentication:Development");
+    var identity = authentication["Identity"] ?? "operator";
+    var subject = authentication["Subject"] ?? "local-operator-1";
+    var roles = authentication.GetSection("Roles").Get<string[]>() ?? [];
+
+    client.DefaultRequestHeaders.TryAddWithoutValidation(
+        "X-HeroService-Development-Identity",
+        identity);
+    client.DefaultRequestHeaders.TryAddWithoutValidation(
+        "X-HeroService-Development-Subject",
+        subject);
+
+    if (roles.Length > 0)
+    {
+        client.DefaultRequestHeaders.TryAddWithoutValidation(
+            "X-HeroService-Development-Roles",
+            string.Join(',', roles));
+    }
+}
+
+// =========================================
 // HERO SERVICE HTTP CLIENTS
 // =========================================
 var heroServiceBaseUrl = builder.Configuration["HeroService:BaseUrl"]
@@ -38,6 +66,7 @@ builder.Services.AddHeroServiceClients(
     {
         client.Timeout = TimeSpan.FromSeconds(30);
         client.DefaultRequestHeaders.Add("X-Client", "HeroService.Admin");
+        ConfigureDevelopmentOperator(client);
     });
 
 // =========================================
@@ -47,6 +76,7 @@ builder.Services.AddHttpClient(OperationalStatusClient.ApiClientName, client =>
 {
     client.BaseAddress = new Uri(heroServiceBaseUrl, UriKind.Absolute);
     client.Timeout = TimeSpan.FromSeconds(5);
+    ConfigureDevelopmentOperator(client);
 });
 
 builder.Services.AddHttpClient(OperationalStatusClient.ConsumerClientName, client =>
