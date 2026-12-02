@@ -40,6 +40,9 @@ void ConfigureDevelopmentOperator(HttpClient client)
     var roles = authentication.GetSection("Roles").Get<string[]>() ?? [];
 
     client.DefaultRequestHeaders.TryAddWithoutValidation(
+        "X-Client",
+        "HeroService.Admin");
+    client.DefaultRequestHeaders.TryAddWithoutValidation(
         "X-HeroService-Development-Identity",
         identity);
     client.DefaultRequestHeaders.TryAddWithoutValidation(
