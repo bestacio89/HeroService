@@ -1,4 +1,5 @@
 using System.Net;
+using Microsoft.AspNetCore.Builder;
 using FluentAssertions;
 using HeroService.API.Authentication;
 using HeroService.API.Authorization;
