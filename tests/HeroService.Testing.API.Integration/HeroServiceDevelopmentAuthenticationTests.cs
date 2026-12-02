@@ -64,7 +64,7 @@ public sealed class HeroServiceDevelopmentAuthenticationTests : IAsyncLifetime
                                 "/release",
                                 context => context.Response.WriteAsync("release"))
                             .RequireAuthorization(HeroServiceAuthorizationPolicies.ReleaseManagement);
-                    } );
+                    });
                 }))
             .Build();
 
