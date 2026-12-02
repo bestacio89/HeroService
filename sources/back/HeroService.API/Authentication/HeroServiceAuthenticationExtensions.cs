@@ -87,7 +87,9 @@ public static class HeroServiceAuthenticationExtensions
             options.AddPolicy(
                 HeroServiceAuthorizationPolicies.CatalogueWrite,
                 policy => policy
-                    .AddAuthenticationSchemes(HeroServiceAuthenticationSchemes.Operator)
+                    .AddAuthenticationSchemes(
+                        HeroServiceAuthenticationSchemes.Player,
+                        HeroServiceAuthenticationSchemes.Operator)
                     .RequireAuthenticatedUser()
                     .RequireClaim("sub")
                     .RequireAssertion(context =>
