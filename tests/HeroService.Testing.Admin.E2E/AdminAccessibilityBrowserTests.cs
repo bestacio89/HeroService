@@ -57,87 +57,31 @@ public sealed class AdminAccessibilityBrowserTests : AdminBrowserTestBase
                     Exact = true
                 }).CountAsync());
 
-            // Establish a deterministic sequential-focus origin immediately
-            // before the skip link. Temporarily remove other controls from the
-            // tab sequence so unrelated MudBlazor controls cannot intercept Tab.
-            var focusOrigin = await Page.EvaluateAsync<bool>(
-                """
-                () => {
-                    const skipLink = document.querySelector('a.skip-link');
-                    if (!skipLink) return false;
+            // Navigation starts with no element explicitly focused. The skip link is
+            // the first tabbable element in MainLayout, so a real Tab press must
+            // move focus to it without rewriting the page's tab order.
+            await Page.EvaluateAsync("() => document.activeElement instanceof HTMLElement && document.activeElement.blur()");
+            await Page.Keyboard.PressAsync("Tab");
 
-                    const focusableSelector =
-                        'a[href], button:not([disabled]), input:not([disabled]), ' +
-                        'select:not([disabled]), textarea:not([disabled]), ' +
-                        '[tabindex]:not([tabindex="-1"])';
+            await Page.WaitForFunctionAsync(
+                "() => document.querySelector('a.skip-link') === document.activeElement",
+                null,
+                new PageWaitForFunctionOptions { Timeout = 2_000 });
 
-                    for (const element of document.querySelectorAll(focusableSelector)) {
-                        if (element === skipLink) continue;
+            Assert.True(
+                await skipLink.EvaluateAsync<bool>("element => document.activeElement === element"),
+                "The skip link was not reachable by sequential keyboard navigation.");
 
-                        element.setAttribute(
-                            'data-skip-link-test-original-tabindex',
-                            element.hasAttribute('tabindex')
-                                ? element.getAttribute('tabindex')
-                                : '__missing__');
-                        element.setAttribute('tabindex', '-1');
-                    }
+            await Page.Keyboard.PressAsync("Enter");
 
-                    const origin = document.createElement('span');
-                    origin.id = 'skip-link-test-focus-origin';
-                    origin.tabIndex = 0;
-                    origin.setAttribute('aria-label', 'Temporary keyboard focus origin');
-                    skipLink.before(origin);
-                    origin.focus();
+            await Page.WaitForFunctionAsync(
+                "() => document.getElementById('main-content') === document.activeElement",
+                null,
+                new PageWaitForFunctionOptions { Timeout = 2_000 });
 
-                    return document.activeElement === origin;
-                }
-                """);
-
-            Assert.True(focusOrigin, "The browser could not establish the temporary keyboard focus origin.");
-
-            try
-            {
-                await Page.Keyboard.PressAsync("Tab");
-
-                Assert.True(
-                    await skipLink.EvaluateAsync<bool>("element => document.activeElement === element"),
-                    "The skip link was not reachable by sequential keyboard navigation.");
-
-                await Page.Keyboard.PressAsync("Enter");
-
-                await Page.WaitForFunctionAsync(
-                    "() => document.getElementById('main-content') === document.activeElement",
-                    null,
-                    new PageWaitForFunctionOptions { Timeout = 2_000 });
-
-                Assert.True(
-                    await Page.Locator("#main-content").EvaluateAsync<bool>("element => element === document.activeElement"),
-                    "Activating the skip link did not move focus to the main content landmark.");
-            }
-            finally
-            {
-                await Page.EvaluateAsync(
-                    """
-                    () => {
-                        document
-                            .querySelectorAll('[data-skip-link-test-original-tabindex]')
-                            .forEach(element => {
-                                const original = element.getAttribute(
-                                    'data-skip-link-test-original-tabindex');
-
-                                if (original === '__missing__') {
-                                    element.removeAttribute('tabindex');
-                                } else {
-                                    element.setAttribute('tabindex', original);
-                                }
-
-                                element.removeAttribute('data-skip-link-test-original-tabindex');
-                            });
-
-                        document.getElementById('skip-link-test-focus-origin')?.remove();
-                    }
-                    """);
-            }
+            Assert.True(
+                await Page.Locator("#main-content").EvaluateAsync<bool>("element => element === document.activeElement"),
+                "Activating the skip link did not move focus to the main content landmark.");
         });
     }
 
