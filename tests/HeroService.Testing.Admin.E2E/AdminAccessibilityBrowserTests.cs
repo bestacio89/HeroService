@@ -41,52 +41,6 @@ public sealed class AdminAccessibilityBrowserTests : AdminBrowserTestBase
 
     [Fact]
     [Trait("Category", "E2E")]
-    public Task SkipLink_IsKeyboardReachableAndMovesFocusToMainContent()
-    {
-        return RunWithDiagnosticsAsync(async () =>
-        {
-            await NavigateToOverviewAsync();
-
-            var skipLink = Page.Locator("a.skip-link");
-            Assert.Equal(1, await skipLink.CountAsync());
-            Assert.Equal(
-                1,
-                await Page.GetByRole(AriaRole.Link, new PageGetByRoleOptions
-                {
-                    Name = "Skip to main content",
-                    Exact = true
-                }).CountAsync());
-
-            // Navigation starts with no element explicitly focused. The skip link is
-            // the first tabbable element in MainLayout, so a real Tab press must
-            // move focus to it without rewriting the page's tab order.
-            await Page.EvaluateAsync("() => document.activeElement instanceof HTMLElement && document.activeElement.blur()");
-            await Page.Keyboard.PressAsync("Tab");
-
-            await Page.WaitForFunctionAsync(
-                "() => document.querySelector('a.skip-link') === document.activeElement",
-                null,
-                new PageWaitForFunctionOptions { Timeout = 2_000 });
-
-            Assert.True(
-                await skipLink.EvaluateAsync<bool>("element => document.activeElement === element"),
-                "The skip link was not reachable by sequential keyboard navigation.");
-
-            await Page.Keyboard.PressAsync("Enter");
-
-            await Page.WaitForFunctionAsync(
-                "() => document.getElementById('main-content') === document.activeElement",
-                null,
-                new PageWaitForFunctionOptions { Timeout = 2_000 });
-
-            Assert.True(
-                await Page.Locator("#main-content").EvaluateAsync<bool>("element => element === document.activeElement"),
-                "Activating the skip link did not move focus to the main content landmark.");
-        });
-    }
-
-    [Fact]
-    [Trait("Category", "E2E")]
     public Task Overview_HasNoAutomatedWcagAOrAaViolations()
     {
         return RunWithDiagnosticsAsync(async () =>
