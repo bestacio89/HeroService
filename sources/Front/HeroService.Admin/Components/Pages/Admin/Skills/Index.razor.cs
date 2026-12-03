@@ -100,33 +100,47 @@ public sealed partial class Index : ComponentBase
 
   private void ApplyFilter()
   {
-    IEnumerable<SkillDto> query = Items;
+    var searchTerm = string.IsNullOrWhiteSpace(_search) ? null : _search.Trim();
 
-    if (_selectedType.HasValue)
-      query = query.Where(skill => skill.SkillType == _selectedType.Value);
+    FilteredItems = Items
+        .Where(MatchesSelectedType)
+        .Where(MatchesSelectedHero)
+        .Where(skill => MatchesSearch(skill, searchTerm))
+        .ToArray();
 
-    if (_selectedHeroId.HasValue)
-      query = query.Where(skill => _heroesBySkillId.TryGetValue(skill.Id, out var owners) && owners.Any(hero => hero.Id == _selectedHeroId.Value));
-
-    if (!string.IsNullOrWhiteSpace(_search))
-    {
-      var term = _search.Trim();
-      query = query.Where(skill =>
-        skill.Name.Contains(term, StringComparison.OrdinalIgnoreCase) ||
-        skill.SkillType.ToString().Contains(term, StringComparison.OrdinalIgnoreCase) ||
-        SkillTheme.GetDescription(skill.SkillType).Contains(term, StringComparison.OrdinalIgnoreCase) ||
-        (_heroesBySkillId.TryGetValue(skill.Id, out var owners) && owners.Any(hero =>
-          hero.Name.Contains(term, StringComparison.OrdinalIgnoreCase) ||
-          (hero.Class?.Name?.Contains(term, StringComparison.OrdinalIgnoreCase) ?? false))) ||
-        (skill.Effects?.Any(effect =>
-          effect.EffectType.ToString().Contains(term, StringComparison.OrdinalIgnoreCase) ||
-          effect.BuffType?.ToString().Contains(term, StringComparison.OrdinalIgnoreCase) == true ||
-          effect.DebuffType?.ToString().Contains(term, StringComparison.OrdinalIgnoreCase) == true) ?? false));
-    }
-
-    FilteredItems = query.ToArray();
     _currentPage = 1;
   }
+
+  private bool MatchesSelectedType(SkillDto skill) =>
+      !_selectedType.HasValue || skill.SkillType == _selectedType.Value;
+
+  private bool MatchesSelectedHero(SkillDto skill) =>
+      !_selectedHeroId.HasValue ||
+      (_heroesBySkillId.TryGetValue(skill.Id, out var owners) &&
+       owners.Any(hero => hero.Id == _selectedHeroId.Value));
+
+  private bool MatchesSearch(SkillDto skill, string? searchTerm) =>
+      searchTerm is null ||
+      ContainsSearchTerm(skill.Name, searchTerm) ||
+      ContainsSearchTerm(skill.SkillType.ToString(), searchTerm) ||
+      ContainsSearchTerm(SkillTheme.GetDescription(skill.SkillType), searchTerm) ||
+      MatchesAssociatedHero(skill.Id, searchTerm) ||
+      MatchesEffect(skill, searchTerm);
+
+  private bool MatchesAssociatedHero(Guid skillId, string searchTerm) =>
+      _heroesBySkillId.TryGetValue(skillId, out var owners) &&
+      owners.Any(hero =>
+          ContainsSearchTerm(hero.Name, searchTerm) ||
+          ContainsSearchTerm(hero.Class?.Name, searchTerm));
+
+  private static bool MatchesEffect(SkillDto skill, string searchTerm) =>
+      skill.Effects?.Any(effect =>
+          ContainsSearchTerm(effect.EffectType.ToString(), searchTerm) ||
+          ContainsSearchTerm(effect.BuffType?.ToString(), searchTerm) ||
+          ContainsSearchTerm(effect.DebuffType?.ToString(), searchTerm)) == true;
+
+  private static bool ContainsSearchTerm(string? value, string searchTerm) =>
+      value?.Contains(searchTerm, StringComparison.OrdinalIgnoreCase) == true;
 
   private void PreviousPage()
   {
@@ -162,17 +176,27 @@ public sealed partial class Index : ComponentBase
 
   private void BuildHeroSkillIndex()
   {
+    var knownSkillIds = Items
+        .Select(skill => skill.Id)
+        .ToHashSet();
     var index = new Dictionary<Guid, List<HeroDto>>();
+    var heroesWithSkills = new List<HeroDto>();
+
     foreach (var hero in Heroes)
     {
       var kit = hero.SkillKit;
       if (kit is null)
         continue;
 
-      foreach (var skillId in new[] { kit.PassiveSkillId, kit.PrimarySkillId, kit.SecondarySkillId, kit.TertiarySkillId, kit.UltimateSkillId }.Where(id => id != Guid.Empty).Distinct())
+      var skillIds = GetSkillIds(kit);
+      if (skillIds.Any(skillId => skillId != Guid.Empty && knownSkillIds.Contains(skillId)))
+        heroesWithSkills.Add(hero);
+
+      foreach (var skillId in skillIds.Where(skillId => skillId != Guid.Empty).Distinct())
       {
         if (!index.TryGetValue(skillId, out var owners))
           index[skillId] = owners = [];
+
         owners.Add(hero);
       }
     }
@@ -181,21 +205,17 @@ public sealed partial class Index : ComponentBase
     foreach (var (skillId, owners) in index)
       _heroesBySkillId[skillId] = owners.OrderBy(hero => hero.Name, StringComparer.OrdinalIgnoreCase).ToArray();
 
-    var knownSkillIds = Items
-        .Select(skill => skill.Id)
-        .ToHashSet();
-
-    HeroesWithSkills = Heroes.Where(hero => hero.SkillKit is not null &&
-      new[]
-      {
-        hero.SkillKit.PassiveSkillId,
-        hero.SkillKit.PrimarySkillId,
-        hero.SkillKit.SecondarySkillId,
-        hero.SkillKit.TertiarySkillId,
-        hero.SkillKit.UltimateSkillId
-      }.Any(id => id != Guid.Empty && knownSkillIds.Contains(id)))
-      .ToArray();
+    HeroesWithSkills = heroesWithSkills.ToArray();
   }
+
+  private static Guid[] GetSkillIds(HeroSkillKitDto kit) =>
+  [
+    kit.PassiveSkillId,
+    kit.PrimarySkillId,
+    kit.SecondarySkillId,
+    kit.TertiarySkillId,
+    kit.UltimateSkillId
+  ];
 
   private IReadOnlyList<HeroDto> GetHeroesForSkill(Guid skillId) =>
     _heroesBySkillId.TryGetValue(skillId, out var heroes) ? heroes : [];
