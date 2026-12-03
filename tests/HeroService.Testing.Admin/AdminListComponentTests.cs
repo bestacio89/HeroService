@@ -2,6 +2,7 @@ using Bunit;
 using HeroService.Client.Http.Abstractions;
 using HeroService.Contracts.DTOs.Heroes;
 using HeroService.Contracts.DTOs.Skills;
+using HeroService.Domain.Heroes.Skills;
 using Microsoft.Extensions.DependencyInjection;
 using Moq;
 using MudBlazor;
@@ -46,6 +47,101 @@ public sealed class AdminListComponentTests
     Assert.Contains("Frost Nova", cut.Markup);
     Assert.Contains("2 results", cut.Markup);
     skills.Verify(client => client.GetAllAsync(It.IsAny<CancellationToken>()), Times.Once);
+  }
+
+  [Fact]
+  public void Skills_SearchMatchesHeroNamesClassesAndEffectTypes()
+  {
+    using var context = CreateContext();
+
+    var arcaneBoltId = Guid.NewGuid();
+    var shadowSnareId = Guid.NewGuid();
+    var thorId = Guid.NewGuid();
+    var nyxId = Guid.NewGuid();
+    var thorClassId = Guid.NewGuid();
+    var nyxClassId = Guid.NewGuid();
+
+    var skills = new Mock<ISkillClient>();
+    skills
+      .Setup(client => client.GetAllAsync(It.IsAny<CancellationToken>()))
+      .ReturnsAsync((IReadOnlyCollection<SkillDto>)
+      [
+        new SkillDto
+        {
+          Id = arcaneBoltId,
+          Name = "Arcane Bolt",
+          SkillType = SkillType.Damage,
+          Effects = [new SkillEffectDto { EffectType = EffectType.Freeze }]
+        },
+        new SkillDto
+        {
+          Id = shadowSnareId,
+          Name = "Shadow Snare",
+          SkillType = SkillType.Control,
+          Effects = [new SkillEffectDto { EffectType = EffectType.Root }]
+        }
+      ]);
+    context.Services.AddSingleton(skills.Object);
+
+    var heroes = new Mock<IHeroClient>();
+    heroes
+      .Setup(client => client.BrowseAsync(
+        null,
+        null,
+        null,
+        null,
+        It.IsAny<CancellationToken>()))
+      .ReturnsAsync((IReadOnlyCollection<HeroDto>)
+      [
+        new HeroDto(
+          thorId,
+          "Thor",
+          thorClassId,
+          new HeroClassDto(thorClassId, "Warrior"),
+          null!,
+          null!,
+          new HeroSkillKitDto(Guid.Empty, arcaneBoltId, Guid.Empty, Guid.Empty, Guid.Empty)),
+        new HeroDto(
+          nyxId,
+          "Nyx",
+          nyxClassId,
+          new HeroClassDto(nyxClassId, "Assassin"),
+          null!,
+          null!,
+          new HeroSkillKitDto(Guid.Empty, shadowSnareId, Guid.Empty, Guid.Empty, Guid.Empty))
+      ]);
+    context.Services.AddSingleton(heroes.Object);
+
+    var cut = context.RenderComponent<SkillsIndex>();
+    var search = cut.Find("input");
+
+    search.Input("Thor");
+    cut.WaitForAssertion(() =>
+    {
+      Assert.Contains("Arcane Bolt", cut.Markup);
+      Assert.DoesNotContain("Shadow Snare", cut.Markup);
+    });
+
+    search.Input("assassin");
+    cut.WaitForAssertion(() =>
+    {
+      Assert.Contains("Shadow Snare", cut.Markup);
+      Assert.DoesNotContain("Arcane Bolt", cut.Markup);
+    });
+
+    search.Input("freeze");
+    cut.WaitForAssertion(() =>
+    {
+      Assert.Contains("Arcane Bolt", cut.Markup);
+      Assert.DoesNotContain("Shadow Snare", cut.Markup);
+    });
+
+    search.Input("root");
+    cut.WaitForAssertion(() =>
+    {
+      Assert.Contains("Shadow Snare", cut.Markup);
+      Assert.DoesNotContain("Arcane Bolt", cut.Markup);
+    });
   }
 
   [Fact]
