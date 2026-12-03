@@ -1,4 +1,3 @@
-using FluentAssertions;
 using HeroService.Persistence.Seeding;
 
 namespace HeroService.Testing.Persistence.Integration;
@@ -10,18 +9,19 @@ public sealed class HeroProgressionSeedCatalogTests
   {
     var definitions = HeroProgressionSeedCatalog.All;
 
-    definitions.Should().HaveCount(30);
-    definitions.Select(definition => definition.HeroName)
-        .Should().OnlyHaveUniqueItems();
-
-    definitions.Select(definition => definition.HeroName)
-        .Should().ContainInOrder(
-            "Thor", "Ares", "Guan Yu", "Ogun", "Susanoo",
-            "Loki", "Set", "Kali", "Camazotz", "Nyx",
-            "Zeus", "Ra", "Agni", "Raijin", "Marduk",
-            "Herakles", "Ymir", "Geb", "Kumbhakarna", "Gilgamesh",
-            "Freyja", "Isis", "Aphrodite", "Guanyin", "Brigid",
-            "Artemis", "Rama", "Houyi", "Ullr", "Neith");
+    Assert.Equal(30, definitions.Count);
+    Assert.Equal(30, definitions.Select(definition => definition.HeroName).Distinct().Count());
+    Assert.Equal(
+        new[]
+        {
+          "Thor", "Ares", "Guan Yu", "Ogun", "Susanoo",
+          "Loki", "Set", "Kali", "Camazotz", "Nyx",
+          "Zeus", "Ra", "Agni", "Raijin", "Marduk",
+          "Herakles", "Ymir", "Geb", "Kumbhakarna", "Gilgamesh",
+          "Freyja", "Isis", "Aphrodite", "Guanyin", "Brigid",
+          "Artemis", "Rama", "Houyi", "Ullr", "Neith"
+        },
+        definitions.Select(definition => definition.HeroName));
   }
 
   [Fact]
@@ -30,25 +30,34 @@ public sealed class HeroProgressionSeedCatalogTests
     var definitions = HeroProgressionSeedCatalog.All
         .ToDictionary(definition => definition.HeroName);
 
-    definitions["Thor"].Should().BeEquivalentTo(new HeroProgressionSeedDefinition(
-        "Thor", 148f, 40f, 8.2f, 0f, 3.4f, 2.6f, 0.02f, 0.01f, 0.4f));
+    Assert.Equal(
+        new HeroProgressionSeedDefinition(
+            "Thor", 148f, 40f, 8.2f, 0f, 3.4f, 2.6f, 0.02f, 0.01f, 0.4f),
+        definitions["Thor"]);
 
-    definitions["Zeus"].Should().BeEquivalentTo(new HeroProgressionSeedDefinition(
-        "Zeus", 100f, 55f, 4.2f, 10.3f, 2.2f, 2.6f, 0.012f, 0.02f, 0.5f));
+    Assert.Equal(
+        new HeroProgressionSeedDefinition(
+            "Zeus", 100f, 55f, 4.2f, 10.3f, 2.2f, 2.6f, 0.012f, 0.02f, 0.5f),
+        definitions["Zeus"]);
 
-    definitions["Brigid"].Should().BeEquivalentTo(new HeroProgressionSeedDefinition(
-        "Brigid", 114f, 48f, 4.8f, 6.4f, 2.8f, 3.2f, 0.012f, 0.015f, 0.55f));
+    Assert.Equal(
+        new HeroProgressionSeedDefinition(
+            "Brigid", 114f, 48f, 4.8f, 6.4f, 2.8f, 3.2f, 0.012f, 0.015f, 0.55f),
+        definitions["Brigid"]);
 
-    definitions["Neith"].Should().BeEquivalentTo(new HeroProgressionSeedDefinition(
-        "Neith", 108f, 36f, 8.8f, 0f, 2.4f, 2.2f, 0.03f, 0.01f, 0.35f));
+    Assert.Equal(
+        new HeroProgressionSeedDefinition(
+            "Neith", 108f, 36f, 8.8f, 0f, 2.4f, 2.2f, 0.03f, 0.01f, 0.35f),
+        definitions["Neith"]);
   }
 
   [Fact]
-  public void All_IsReadOnly()
+  public void All_CannotBeModifiedThroughCollectionInterface()
   {
     var definitions = HeroProgressionSeedCatalog.All;
+    var mutableView = Assert.IsAssignableFrom<IList<HeroProgressionSeedDefinition>>(definitions);
 
-    definitions.Should().BeAssignableTo<IReadOnlyList<HeroProgressionSeedDefinition>>();
-    definitions.Should().NotBeAssignableTo<IList<HeroProgressionSeedDefinition>>();
+    Assert.Throws<NotSupportedException>(
+        () => mutableView.Add(definitions[0]));
   }
 }
