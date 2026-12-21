@@ -1,6 +1,7 @@
 using Franz.Common.Messaging.Hosting;
 using Franz.Common.Messaging.Hosting.Executing;
 using Franz.Common.Messaging.Hosting.Kafka;
+using Franz.Common.Messaging.Hosting.Mediator;
 using Franz.Common.Messaging.Kafka.Configuration;
 using Franz.Common.Messaging.Kafka.Extensions;
 using Microsoft.Extensions.Configuration;
